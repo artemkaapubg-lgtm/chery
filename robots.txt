@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /qr.html
+
+Sitemap: https://cherry.vyssoo.ru/sitemap.xml
