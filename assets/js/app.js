@@ -2,13 +2,11 @@
   'use strict';
 
   var WA = 'https://wa.me/79956568475';
-  var MAX = 'https://max.ru/';
-  var MAX_SHARE = 'https://max.ru/:share?text=';
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var CONSENT_KEY = 'cherry_cookie_consent_v1';
   var legalBase = document.body.getAttribute('data-legal-base') || '';
 
-  /* --- booking links: build a prefilled WhatsApp message --- */
+  /* --- contact links: build a prefilled WhatsApp message --- */
   document.querySelectorAll('[data-wa-text]').forEach(function (el) {
     var text = el.getAttribute('data-wa-text');
     el.setAttribute('href', WA + '?text=' + encodeURIComponent(text));
@@ -116,7 +114,7 @@
 
     var state = { length: 'mid', service: 'tone', haircut: 'no' };
     var priceEl = calc.querySelector('.calc-price');
-    var ctaEl = calc.querySelector('[data-wa-text]');
+    var ctaEl = calc.querySelector('[data-book]');
 
     function money(n) {
       return n.toLocaleString('ru-RU').replace(/\u00a0/g, ' ') + ' ₽';
@@ -140,11 +138,6 @@
           SERVICE[state.service] + ' (' + LENGTH[state.length] + ', ' + HAIRCUT[state.haircut] + ')');
         ctaEl.setAttribute('data-salon', '50 лет Октября');
         ctaEl.setAttribute('data-salon-address', '50 лет Октября, 2с2');
-        ctaEl.setAttribute('data-wa-text',
-          'Здравствуйте! Хочу записаться на ' + SERVICE[state.service] + ' (' +
-          LENGTH[state.length] + ', ' + HAIRCUT[state.haircut] + ') в салон на 50 лет Октября. ' +
-          'Ориентир по прайсу — ' + label + '. Когда есть свободное время?');
-        ctaEl.setAttribute('href', WA + '?text=' + encodeURIComponent(ctaEl.getAttribute('data-wa-text')));
       }
     }
 
@@ -369,22 +362,12 @@
     }
   }
 
-  /* --- booking modal: messenger -> date -> continue --- */
+  /* --- booking modal: salon select -> call --- */
   var msgrModal = document.getElementById('msgr-modal');
   if (msgrModal) {
-    var waOption = msgrModal.querySelector('[data-msgr="whatsapp"]');
-    var maxOption = msgrModal.querySelector('[data-msgr="max"]');
-    var callOption = msgrModal.querySelector('[data-msgr="call"]');
     var contextBox = msgrModal.querySelector('#msgr-context');
-    var consentBox = msgrModal.querySelector('[data-consent]');
-    var consentError = msgrModal.querySelector('#msgr-consent-error');
-    var dateInput = msgrModal.querySelector('[data-msgr-date]');
-    var dateError = msgrModal.querySelector('#msgr-date-error');
-    var selectedBox = msgrModal.querySelector('[data-selected-msgr]');
     var nextBtn = msgrModal.querySelector('[data-msgr-next]');
-    var backBtn = msgrModal.querySelector('[data-msgr-back]');
-    var stepMessenger = msgrModal.querySelector('[data-msgr-step="messenger"]');
-    var stepDate = msgrModal.querySelector('[data-msgr-step="date"]');
+    var stepCall = msgrModal.querySelector('[data-msgr-step="date"]');
     var callResult = msgrModal.querySelector('[data-msgr-step="call-result"]');
     var callSalon = msgrModal.querySelector('[data-call-salon]');
     var callNumber = msgrModal.querySelector('[data-call-number]');
@@ -392,242 +375,108 @@
     var modalTitle = msgrModal.querySelector('#msgr-title');
     var modalNote = msgrModal.querySelector('#msgr-note');
     var salonSelect = msgrModal.querySelector('[data-msgr-salon]');
-    var waHint = waOption ? waOption.querySelector('.msgr-hint') : null;
-    var callHint = callOption ? callOption.querySelector('.msgr-hint') : null;
-    var footPhone = msgrModal.querySelector('.msgr-foot a');
     var lastBook = null;
-    var selectedMsgr = '';
     var selectedSalon = null;
     var desktopQuery = window.matchMedia('(min-width: 641px)');
-    function isDesktop() { return desktopQuery.matches; }
+
+    function isDesktop() {
+      return desktopQuery.matches;
+    }
+
     var BOOKING_SALONS = [
-      { value: 'vilora', label: 'Вилора Трифонова, 1', message: 'на улице Вилора Трифонова, 1', phone: '+7 925 504-53-54', wa: '79255045354' },
-      { value: 'park', label: 'ТЦ «ПАРК 1»', message: 'в ТЦ «ПАРК 1»', phone: '+7 926 939-37-98', wa: '79269393798' },
-      { value: 'uspenskaya', label: 'Успенская, 26', message: 'на Успенской, 26', phone: '+7 916 508-10-78', wa: '79165081078' },
-      { value: '50let', label: '50 лет Октября, 2с2', message: 'на 50 лет Октября', phone: '+7 995 656-84-75', wa: '79956568475' }
+      { value: 'park', label: 'ТЦ «ПАРК 1»', message: 'в ТЦ «ПАРК 1»', phone: '+7 926 939-37-98', tel: '79269393798' },
+      { value: 'uspenskaya', label: 'Успенская, 26', message: 'на Успенской, 26', phone: '+7 916 508-10-78', tel: '79165081078' },
+      { value: '50let', label: '50 лет Октября, 2с2', message: 'на 50 лет Октября', phone: '+7 995 656-84-75', tel: '79956568475' },
+      { value: 'vilora', label: 'Вилора Трифонова, 1', message: 'на улице Вилора Трифонова, 1', phone: '+7 925 504-53-54', tel: '79255045354' }
     ];
 
-    function findSalon(value) {
+    function salonForTrigger(btn) {
+      var value = btn.getAttribute('data-salon');
       for (var i = 0; i < BOOKING_SALONS.length; i++) {
-        if (BOOKING_SALONS[i].value === value) return BOOKING_SALONS[i];
+        var item = BOOKING_SALONS[i];
+        if (item.value === value || item.label === value) return item;
       }
-      return null;
-    }
-
-    function salonForTrigger(el) {
-      var address = el ? (el.getAttribute('data-salon-address') || el.getAttribute('data-salon') || '') : '';
-      if (address) {
-        for (var i = 0; i < BOOKING_SALONS.length; i++) {
-          var salon = BOOKING_SALONS[i];
-          if (address === salon.label || address === salon.message) return salon;
-        }
+      for (var j = 0; j < BOOKING_SALONS.length; j++) {
+        if (btn.getAttribute('data-salon-address') === BOOKING_SALONS[j].label) return BOOKING_SALONS[j];
       }
-      return findSalon('uspenskaya') || BOOKING_SALONS[BOOKING_SALONS.length - 1];
+      return BOOKING_SALONS[1];
     }
 
-    function addSalonToText(text, salon) {
-      var phrase = 'в салон ' + salon.message;
-      var out = text;
-      var replaced = false;
-      [
-        'в салон на 50 лет Октября',
-        'в салон на улице Вилора Трифонова, 1',
-        'в салон в ТЦ «ПАРК 1»',
-        'в салон на Успенской, 26',
-        'в салон Cherry',
-        'в Cherry'
-      ].forEach(function (part) {
-        if (out.indexOf(part) !== -1) {
-          out = out.split(part).join(phrase);
-          replaced = true;
-        }
-      });
-      if (!replaced) {
-        if (/[.!?]\s*$/.test(out)) out = out.replace(/([.!?])\s*$/, ' ' + phrase + '$1');
-        else out += ' ' + phrase + '.';
-      }
-      return out;
-    }
-
-    function bookingContext(el) {
-      return {
-        salon: el ? (el.getAttribute('data-salon') || '') : '',
-        salonAddress: el ? (el.getAttribute('data-salon-address') || '') : '',
-        service: el ? (el.getAttribute('data-service') || '') : '',
-        master: el ? (el.getAttribute('data-master') || '') : '',
-        masterDative: el ? (el.getAttribute('data-master-dative') || '') : ''
-      };
-    }
-
-    function bookingText(el) {
-      var explicit = el ? el.getAttribute('data-wa-text') : '';
-      var ctx = bookingContext(el);
-      var salon = selectedSalon || salonForTrigger(el);
-      if (explicit) return addSalonToText(explicit, salon);
-      if (!ctx.salon && !ctx.service && !ctx.master) {
-        return 'Здравствуйте! Хочу записаться в салон ' + salon.message + '. Подскажите, когда есть свободное время.';
-      }
-      var master = ctx.masterDative || ctx.master;
-      var req = 'Хочу записаться';
-      if (master) req += ' к мастеру ' + master;
-      if (ctx.service) req += ' на услугу «' + ctx.service + '»';
-      req += ' в салон ' + salon.message;
-      return 'Здравствуйте! ' + req + '. Подскажите, когда есть свободное время?';
-    }
-
-    function renderContext(el) {
-      if (!contextBox) return;
-      var ctx = bookingContext(el);
+    function bookingContext(btn) {
+      if (!btn) return [];
+      var service = btn.getAttribute('data-service');
+      var master = btn.getAttribute('data-master');
       var rows = [];
-      if (ctx.salonAddress || ctx.salon || ctx.service || ctx.master) {
-        rows.push(['Салон', selectedSalon ? selectedSalon.label : (ctx.salonAddress || ctx.salon)]);
-      }
-      if (ctx.service) rows.push(['Услуга', ctx.service]);
-      if (ctx.master) rows.push(['Мастер', ctx.master]);
-      contextBox.textContent = '';
-      if (!rows.length) {
-        contextBox.hidden = true;
-        return;
-      }
+      if (service) rows.push({ label: 'Услуга', value: service });
+      if (master) rows.push({ label: 'Мастер', value: master });
+      return rows;
+    }
+
+    function bookingText(btn) {
+      if (!btn) return '';
+      var salon = selectedSalon || salonForTrigger(btn);
+      var service = btn.getAttribute('data-service');
+      var master = btn.getAttribute('data-master');
+      var dative = btn.getAttribute('data-master-dative');
+      var text = 'Здравствуйте! Хочу записаться ';
+      if (master) text += 'к мастеру ' + dative + ' ';
+      if (dative) text += 'на услугу «' + master + '» ';
+      else if (service) text += 'на ' + service + ' ';
+      text += salon.message + '. Подскажите, когда есть свободное время?';
+      return text;
+    }
+
+    function renderContext(rows) {
+      if (!contextBox) return;
+      contextBox.innerHTML = '';
       rows.forEach(function (row) {
-        var p = document.createElement('p');
+        var item = document.createElement('p');
         var label = document.createElement('span');
-        var value = document.createElement('b');
-        label.textContent = row[0];
-        value.textContent = row[1];
-        p.appendChild(label);
-        p.appendChild(value);
-        contextBox.appendChild(p);
+        label.textContent = row.label;
+        var val = document.createElement('b');
+        val.textContent = row.value;
+        item.appendChild(label);
+        item.appendChild(val);
+        contextBox.appendChild(item);
       });
-      contextBox.hidden = false;
+      contextBox.hidden = rows.length === 0;
     }
 
     function updateSalonUi() {
-      if (!selectedSalon) return;
-      if (salonSelect && salonSelect.value !== selectedSalon.value) salonSelect.value = selectedSalon.value;
-      if (waHint) waHint.textContent = selectedSalon.phone;
-      if (callHint) callHint.textContent = selectedSalon.phone;
-      if (callSalon) callSalon.textContent = selectedSalon.label;
-      if (callNumber) {
-        callNumber.textContent = selectedSalon.phone;
-        callNumber.href = 'tel:+' + selectedSalon.wa;
-      }
-      if (footPhone) {
-        footPhone.textContent = selectedSalon.phone;
-        footPhone.href = 'tel:+' + selectedSalon.wa;
-      }
-      renderContext(lastBook);
-    }
-
-    function todayIso() {
-      var now = new Date();
-      var month = String(now.getMonth() + 1);
-      var day = String(now.getDate());
-      return now.getFullYear() + '-' + (month.length < 2 ? '0' + month : month) + '-' + (day.length < 2 ? '0' + day : day);
-    }
-
-    function parseDateValue(value) {
-      var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || '');
-      if (!m) return null;
-      var y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
-      var date = new Date(y, mo - 1, d);
-      if (date.getFullYear() !== y || date.getMonth() !== mo - 1 || date.getDate() !== d) return null;
-      var today = new Date();
-      today.setHours(0, 0, 0, 0);
-      if (date < today) return null;
-      return date;
-    }
-
-    var MONTHS_GEN = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
-    function formatDateLabel(date) {
-      return date.getDate() + ' ' + MONTHS_GEN[date.getMonth()] + ' ' + date.getFullYear();
-    }
-
-    function updateDateMin() {
-      if (dateInput) dateInput.min = todayIso();
-    }
-
-    function syncNext() {
-      if (!nextBtn) return;
-      var isCall = selectedMsgr === 'call';
-      nextBtn.disabled = !selectedMsgr || (!isCall && (!dateInput || !parseDateValue(dateInput.value)));
+      var salon = selectedSalon || BOOKING_SALONS[1];
+      callSalon.textContent = salon.label;
+      callNumber.textContent = salon.phone;
+      callNumber.setAttribute('href', 'tel:+' + salon.tel);
+      if (salonSelect) salonSelect.value = salon.value;
+      renderContext(bookingContext(lastBook));
     }
 
     function showStep(step) {
-      var isMessenger = step === 'messenger';
-      var isDate = step === 'date';
-      var isCall = isDate && selectedMsgr === 'call';
-      msgrModal.classList.toggle('is-call', isCall);
-      if (stepMessenger) stepMessenger.hidden = !isMessenger;
-      if (stepDate) stepDate.hidden = !isDate;
-      if (callResult) callResult.hidden = step !== 'call-result';
-      if (modalTitle) {
-        modalTitle.textContent = step === 'call-result'
-          ? 'Телефон салона'
-          : (isDate
-            ? (isCall ? 'Выберите салон для звонка' : 'Выберите салон и дату визита')
-            : 'Как удобнее записаться?');
-      }
+      var isResult = step === 'call-result';
+      if (stepCall) stepCall.hidden = isResult;
+      if (callResult) callResult.hidden = !isResult;
+      if (modalTitle) modalTitle.textContent = isResult ? 'Телефон салона' : 'Выберите салон для звонка';
       if (modalNote) {
-        var callStepNote = isDesktop()
-          ? 'Шаг 2 из 2. Выберите салон — на следующем шаге покажем его телефон.'
-          : 'Шаг 2 из 2. Нажмите «Продолжить» — откроется звонок в выбранный салон.';
-        modalNote.textContent = step === 'call-result'
+        modalNote.textContent = isResult
           ? 'Позвоните администратору, чтобы выбрать услугу, мастера и удобное время.'
-          : (isDate
-            ? (isCall
-              ? callStepNote
-              : 'Шаг 2 из 2. Салон и дата попадут в сообщение вместе с услугой.')
-            : 'Шаг 1 из 2. Выберите мессенджер или позвоните в салон.');
+          : (isDesktop()
+            ? 'Выберите салон — на следующем шаге покажем его телефон.'
+            : 'Выберите салон и нажмите «Продолжить» — откроется звонок.');
       }
-      updateDateMin();
-      if (dateInput) dateInput.required = isDate && !isCall;
-      syncNext();
-      if (isDate) {
-        var focusEl = isCall ? salonSelect : dateInput;
-        if (focusEl) setTimeout(function () { focusEl.focus(); }, 0);
-      }
-      if (step === 'call-result' && callNumber) {
+      if (nextBtn) nextBtn.disabled = false;
+      if (isResult && callNumber) {
         setTimeout(function () { callNumber.focus(); }, 0);
+      } else if (salonSelect) {
+        setTimeout(function () { salonSelect.focus(); }, 0);
       }
-    }
-
-    function selectMessenger(el) {
-      selectedMsgr = el.getAttribute('data-msgr') || '';
-      msgrModal.querySelectorAll('.msgr-opt').forEach(function (opt) {
-        var on = opt === el;
-        opt.classList.toggle('is-selected', on);
-        opt.setAttribute('aria-pressed', on ? 'true' : 'false');
-      });
-      if (selectedBox) {
-        selectedBox.textContent = selectedMsgr === 'max'
-          ? 'MAX'
-          : (selectedMsgr === 'call' ? 'Позвонить' : 'WhatsApp');
-      }
-      if (dateError) dateError.hidden = true;
-      showStep('date');
-    }
-
-    function resetMessengerChoice() {
-      selectedMsgr = '';
-      msgrModal.querySelectorAll('.msgr-opt').forEach(function (opt) {
-        opt.classList.remove('is-selected');
-        opt.setAttribute('aria-pressed', 'false');
-      });
-      if (selectedBox) selectedBox.textContent = '';
     }
 
     function openMsgr(btn) {
       lastBook = btn;
       selectedSalon = salonForTrigger(btn);
-      resetMessengerChoice();
-      if (dateInput) dateInput.value = '';
-      if (dateError) dateError.hidden = true;
-      if (consentBox) consentBox.checked = false;
-      if (consentError) consentError.hidden = true;
       updateSalonUi();
       if (menu && menu.classList.contains('is-open')) closeMenu();
-      showStep('messenger');
+      showStep('call');
       if (typeof msgrModal.showModal === 'function') {
         if (!msgrModal.open) msgrModal.showModal();
       } else {
@@ -636,8 +485,6 @@
       document.body.classList.add('no-scroll');
       if (!msgrModal.hasAttribute('tabindex')) msgrModal.setAttribute('tabindex', '-1');
       msgrModal.focus();
-      var firstOpt = msgrModal.querySelector('.msgr-opt');
-      if (firstOpt) setTimeout(function () { firstOpt.focus(); }, 0);
     }
 
     function closeMsgr() {
@@ -645,99 +492,49 @@
         msgrModal.close();
       } else {
         msgrModal.removeAttribute('open');
-        document.body.classList.remove('no-scroll');
+        msgrModal.dispatchEvent(new Event('close'));
       }
     }
 
     function continueBooking() {
-      if (!selectedMsgr || !lastBook) return;
+      if (!lastBook) return;
       var salon = selectedSalon || salonForTrigger(lastBook);
-      if (selectedMsgr === 'call') {
-        if (dateError) dateError.hidden = true;
-        if (consentError) consentError.hidden = true;
-        if (isDesktop()) {
-          updateSalonUi();
-          showStep('call-result');
-          return;
-        }
-        closeMsgr();
-        window.location.assign('tel:+' + salon.wa);
+      updateSalonUi();
+      if (isDesktop()) {
+        showStep('call-result');
         return;
       }
-      var date = parseDateValue(dateInput ? dateInput.value : '');
-      if (!date) {
-        if (dateError) dateError.hidden = false;
-        if (dateInput) dateInput.focus();
-        return;
-      }
-      if (dateError) dateError.hidden = true;
-      if (consentBox && !consentBox.checked) {
-        if (consentError) consentError.hidden = false;
-        consentBox.focus();
-        return;
-      }
-      if (consentError) consentError.hidden = true;
-      var text = bookingText(lastBook) + ' Желаемая дата визита — ' + formatDateLabel(date) + '.';
-      var url = selectedMsgr === 'max'
-        ? MAX_SHARE + encodeURIComponent(text)
-        : 'https://wa.me/' + salon.wa + '?text=' + encodeURIComponent(text);
-      var opened = window.open(url, '_blank');
-      if (opened) {
-        try { opened.opener = null; } catch (e) {}
-      }
-      if (!opened) window.location.href = url;
       closeMsgr();
+      window.location.assign('tel:+' + salon.tel);
     }
 
-    document.querySelectorAll('[data-book]').forEach(function (el) {
-      el.addEventListener('click', function (e) {
+    document.querySelectorAll('[data-book]').forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
         e.preventDefault();
-        e.stopPropagation();
-        openMsgr(el);
+        openMsgr(btn);
       });
     });
-    msgrModal.querySelectorAll('[data-msgr-close]').forEach(function (el) {
-      el.addEventListener('click', closeMsgr);
+
+    msgrModal.querySelectorAll('[data-msgr-close]').forEach(function (btn) {
+      btn.addEventListener('click', closeMsgr);
     });
-    if (consentBox) {
-      consentBox.addEventListener('change', function () {
-        if (consentBox.checked && consentError) consentError.hidden = true;
-      });
-    }
-    msgrModal.querySelectorAll('.msgr-opt').forEach(function (el) {
-      el.addEventListener('click', function (e) {
-        e.preventDefault();
-        selectMessenger(el);
-      });
-    });
-    if (dateInput) {
-      dateInput.addEventListener('input', function () {
-        if (dateError) dateError.hidden = !dateInput.value || !!parseDateValue(dateInput.value);
-        syncNext();
-      });
-    }
     if (salonSelect) {
       salonSelect.addEventListener('change', function () {
-        selectedSalon = findSalon(salonSelect.value) || selectedSalon;
+        selectedSalon = null;
+        for (var i = 0; i < BOOKING_SALONS.length; i++) {
+          if (BOOKING_SALONS[i].value === salonSelect.value) { selectedSalon = BOOKING_SALONS[i]; break; }
+        }
         updateSalonUi();
-        syncNext();
       });
     }
     if (nextBtn) nextBtn.addEventListener('click', continueBooking);
     if (callCloseBtn) callCloseBtn.addEventListener('click', closeMsgr);
-    if (backBtn) {
-      backBtn.addEventListener('click', function () {
-        showStep('messenger');
-        var current = msgrModal.querySelector('.msgr-opt.is-selected') || msgrModal.querySelector('.msgr-opt');
-        if (current) current.focus();
-      });
-    }
     msgrModal.addEventListener('click', function (e) {
       if (e.target === msgrModal) closeMsgr();
     });
     msgrModal.addEventListener('close', function () {
       document.body.classList.remove('no-scroll');
-      if (lastBook) lastBook.focus();
+      if (lastBook && typeof lastBook.focus === 'function') lastBook.focus();
     });
   }
 
