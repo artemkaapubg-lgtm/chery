@@ -536,6 +536,236 @@
       document.body.classList.remove('no-scroll');
       if (lastBook && typeof lastBook.focus === 'function') lastBook.focus();
     });
+
+    /* --- master works modal: gallery + lightbox --- */
+    var WORK_IMAGE_BASE = 'assets/img/master-works/';
+    var MASTER_WORKS = {
+      emin: [
+        { id: 'emin-01', w: 480, h: 480, fw: 900, fh: 900 },
+        { id: 'emin-02', w: 480, h: 853, fw: 720, fh: 1280 },
+        { id: 'emin-03', w: 480, h: 480, fw: 900, fh: 900 },
+        { id: 'emin-04', w: 480, h: 853, fw: 720, fh: 1280 },
+        { id: 'emin-05', w: 480, h: 480, fw: 900, fh: 900 },
+        { id: 'emin-06', w: 480, h: 480, fw: 900, fh: 900 }
+      ],
+      ekaterina: [
+        { id: 'ekaterina-01', w: 480, h: 647, fw: 900, fh: 1213 },
+        { id: 'ekaterina-02', w: 480, h: 647, fw: 900, fh: 1213 },
+        { id: 'ekaterina-03', w: 480, h: 647, fw: 900, fh: 1213 },
+        { id: 'ekaterina-04', w: 480, h: 640, fw: 900, fh: 1200 },
+        { id: 'ekaterina-05', w: 480, h: 640, fw: 900, fh: 1200 },
+        { id: 'ekaterina-06', w: 480, h: 647, fw: 780, fh: 1052 },
+        { id: 'ekaterina-07', w: 480, h: 647, fw: 780, fh: 1052 }
+      ],
+      aleksandra: [
+        { id: 'aleksandra-01', w: 480, h: 480, fw: 900, fh: 900 },
+        { id: 'aleksandra-02', w: 480, h: 480, fw: 900, fh: 900 },
+        { id: 'aleksandra-03', w: 480, h: 480, fw: 900, fh: 900 },
+        { id: 'aleksandra-04', w: 480, h: 480, fw: 900, fh: 900 },
+        { id: 'aleksandra-05', w: 480, h: 480, fw: 900, fh: 900 },
+        { id: 'aleksandra-06', w: 480, h: 480, fw: 900, fh: 900 },
+        { id: 'aleksandra-07', w: 480, h: 480, fw: 900, fh: 900 },
+        { id: 'aleksandra-08', w: 480, h: 639, fw: 540, fh: 719 },
+        { id: 'aleksandra-09', w: 480, h: 626, fw: 540, fh: 704 },
+        { id: 'aleksandra-10', w: 480, h: 640, fw: 900, fh: 1200 },
+        { id: 'aleksandra-11', w: 480, h: 640, fw: 900, fh: 1200 },
+        { id: 'aleksandra-12', w: 480, h: 480, fw: 540, fh: 540 },
+        { id: 'aleksandra-13', w: 480, h: 480, fw: 540, fh: 540 },
+        { id: 'aleksandra-14', w: 480, h: 480, fw: 540, fh: 540 }
+      ]
+    };
+    var portfolioModal = document.getElementById('portfolio-modal');
+    if (portfolioModal) {
+      var portfolioTitle = portfolioModal.querySelector('#portfolio-title');
+      var portfolioNote = portfolioModal.querySelector('#portfolio-note');
+      var portfolioGrid = portfolioModal.querySelector('[data-portfolio-grid]');
+      var portfolioScroll = portfolioModal.querySelector('[data-portfolio-scroll]');
+      var portfolioBook = portfolioModal.querySelector('[data-portfolio-book]');
+      var portfolioLightbox = portfolioModal.querySelector('[data-portfolio-lightbox]');
+      var lbImg = portfolioModal.querySelector('[data-lb-img]');
+      var lbAvif = portfolioModal.querySelector('[data-lb-avif]');
+      var lbWebp = portfolioModal.querySelector('[data-lb-webp]');
+      var lbCount = portfolioModal.querySelector('[data-lb-count]');
+      var lbClose = portfolioModal.querySelector('[data-lb-close]');
+      var lbPrev = portfolioModal.querySelector('[data-lb-prev]');
+      var lbNext = portfolioModal.querySelector('[data-lb-next]');
+      var currentPhotos = [];
+      var currentMaster = '';
+      var currentIndex = 0;
+      var portfolioOpener = null;
+      var returnFocus = null;
+
+      function setLightbox(index) {
+        if (!currentPhotos.length) return;
+        currentIndex = (index + currentPhotos.length) % currentPhotos.length;
+        var photo = currentPhotos[currentIndex];
+        var base = WORK_IMAGE_BASE + photo.id + '-' + photo.fw;
+        lbAvif.srcset = base + '.avif';
+        lbWebp.srcset = base + '.webp';
+        lbImg.src = base + '.jpg';
+        lbImg.width = photo.fw;
+        lbImg.height = photo.fh;
+        lbImg.alt = currentMaster + ' — работа ' + (currentIndex + 1);
+        lbCount.textContent = (currentIndex + 1) + ' / ' + currentPhotos.length;
+      }
+
+      function openLightbox(index) {
+        setLightbox(index);
+        portfolioLightbox.hidden = false;
+        portfolioModal.classList.add('is-lightbox');
+        if (lbClose) lbClose.focus();
+      }
+
+      function closeLightbox() {
+        if (portfolioLightbox.hidden) return;
+        portfolioLightbox.hidden = true;
+        portfolioModal.classList.remove('is-lightbox');
+        var thumbs = portfolioGrid.querySelectorAll('.portfolio-thumb');
+        var thumb = thumbs[currentIndex];
+        if (thumb && typeof thumb.focus === 'function') thumb.focus();
+      }
+
+      function openPortfolio(card) {
+        var photos = MASTER_WORKS[card.getAttribute('data-gallery')];
+        if (!photos || !photos.length) return;
+        var source = card.querySelector('.master-book');
+        var nameEl = card.querySelector('.master-info h4');
+        var roleEl = card.querySelector('.master-info p');
+        currentMaster = nameEl ? nameEl.textContent : 'Работы';
+        currentPhotos = photos;
+        currentIndex = 0;
+        portfolioOpener = card.querySelector('.master-open') || card;
+        var role = roleEl ? roleEl.textContent : '';
+        var salon = source ? source.getAttribute('data-salon') : '';
+        portfolioTitle.textContent = currentMaster;
+        portfolioNote.textContent = [role, salon, 'галерея работ'].filter(Boolean).join(' · ');
+        if (portfolioBook && source) {
+          ['data-master', 'data-master-dative', 'data-service', 'data-salon', 'data-salon-address'].forEach(function (name) {
+            if (source.hasAttribute(name)) portfolioBook.setAttribute(name, source.getAttribute(name));
+            else portfolioBook.removeAttribute(name);
+          });
+        }
+        portfolioGrid.innerHTML = '';
+        photos.forEach(function (photo, index) {
+          var item = document.createElement('li');
+          item.className = 'portfolio-item';
+          var button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'portfolio-thumb';
+          button.setAttribute('data-photo-index', String(index));
+          button.setAttribute('aria-label', 'Открыть фото ' + (index + 1) + ' из ' + photos.length);
+          var picture = document.createElement('picture');
+          var avif = document.createElement('source');
+          avif.type = 'image/avif';
+          avif.srcset = WORK_IMAGE_BASE + photo.id + '-480.avif';
+          var webp = document.createElement('source');
+          webp.type = 'image/webp';
+          webp.srcset = WORK_IMAGE_BASE + photo.id + '-480.webp';
+          var img = document.createElement('img');
+          img.src = WORK_IMAGE_BASE + photo.id + '-480.jpg';
+          img.width = photo.w;
+          img.height = photo.h;
+          img.alt = '';
+          img.loading = 'lazy';
+          img.decoding = 'async';
+          picture.appendChild(avif);
+          picture.appendChild(webp);
+          picture.appendChild(img);
+          button.appendChild(picture);
+          item.appendChild(button);
+          portfolioGrid.appendChild(item);
+        });
+        portfolioScroll.scrollTop = 0;
+        closeLightbox();
+        if (menu && menu.classList.contains('is-open')) closeMenu();
+        if (typeof portfolioModal.showModal === 'function') {
+          if (!portfolioModal.open) portfolioModal.showModal();
+        } else {
+          portfolioModal.setAttribute('open', '');
+        }
+        document.body.classList.add('no-scroll');
+        if (!portfolioModal.hasAttribute('tabindex')) portfolioModal.setAttribute('tabindex', '-1');
+      }
+
+      function closePortfolio(restore) {
+        if (!portfolioModal.open) return;
+        returnFocus = restore ? portfolioOpener : null;
+        if (typeof portfolioModal.close === 'function') {
+          portfolioModal.close();
+        } else {
+          portfolioModal.removeAttribute('open');
+          portfolioModal.dispatchEvent(new Event('close'));
+        }
+      }
+
+      document.querySelectorAll('.master-card[data-gallery]').forEach(function (card) {
+        card.addEventListener('click', function (e) {
+          if (e.target.closest('[data-book]')) return;
+          openPortfolio(card);
+        });
+        var openEl = card.querySelector('.master-open');
+        if (openEl) {
+          openEl.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openPortfolio(card);
+            }
+          });
+        }
+      });
+
+      portfolioGrid.addEventListener('click', function (e) {
+        var thumb = e.target.closest('.portfolio-thumb');
+        if (!thumb) return;
+        openLightbox(Number(thumb.getAttribute('data-photo-index')) || 0);
+      });
+
+      if (lbClose) lbClose.addEventListener('click', closeLightbox);
+      if (lbPrev) lbPrev.addEventListener('click', function () { setLightbox(currentIndex - 1); });
+      if (lbNext) lbNext.addEventListener('click', function () { setLightbox(currentIndex + 1); });
+      portfolioLightbox.addEventListener('click', function (e) {
+        if (e.target === portfolioLightbox) closeLightbox();
+      });
+      portfolioModal.querySelectorAll('[data-portfolio-close]').forEach(function (btn) {
+        btn.addEventListener('click', function () { closePortfolio(true); });
+      });
+      if (portfolioBook) {
+        portfolioBook.addEventListener('click', function () {
+          if (!portfolioOpener) return;
+          closePortfolio(false);
+          openMsgr(portfolioBook);
+        });
+      }
+      portfolioModal.addEventListener('click', function (e) {
+        if (e.target === portfolioModal) closePortfolio(true);
+      });
+      portfolioModal.addEventListener('cancel', function (e) {
+        if (!portfolioLightbox.hidden) {
+          e.preventDefault();
+          closeLightbox();
+        }
+      });
+      portfolioModal.addEventListener('keydown', function (e) {
+        if (portfolioLightbox.hidden) return;
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          e.stopPropagation();
+          closeLightbox();
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          setLightbox(currentIndex - 1);
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          setLightbox(currentIndex + 1);
+        }
+      });
+      portfolioModal.addEventListener('close', function () {
+        closeLightbox();
+        document.body.classList.toggle('no-scroll', !!msgrModal.open);
+        if (returnFocus && !msgrModal.open && typeof returnFocus.focus === 'function') returnFocus.focus();
+        returnFocus = null;
+      });
+    }
   }
 
   /* --- cookie consent: banner + embedded Yandex map --- */

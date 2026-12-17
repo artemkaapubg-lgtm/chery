@@ -52,7 +52,7 @@
 <script src="vendor/qrcode.js"></script>
 <script>
 (function () {
-  var base = location.origin + '/';
+  var base = new URL('./', location.href).href;
   document.getElementById('url').textContent = base;
   document.getElementById('url').href = base;
   var qr = qrcode(0, 'M');
