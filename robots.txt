@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /qr.html
 
-Sitemap: https://artemkaapubg-lgtm.github.io/chery/sitemap.xml
+Sitemap: https://cherry-krasnogorsk.ru/sitemap.xml
