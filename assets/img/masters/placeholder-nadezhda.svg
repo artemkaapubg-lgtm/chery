@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300" role="img" aria-label="Надежда">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="78%">
+      <stop offset="0" stop-color="#2a221e"/>
+      <stop offset="1" stop-color="#120e0c"/>
+    </radialGradient>
+  </defs>
+  <rect width="300" height="300" fill="url(#bg)"/>
+  <circle cx="150" cy="138" r="96" fill="none" stroke="#f2f1ee" stroke-opacity=".14"/>
+  <circle cx="150" cy="138" r="96" fill="none" stroke="#c0122b" stroke-width="1.6" stroke-dasharray="170 434" transform="rotate(-52 150 138)"/>
+  <text x="150" y="165" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="45" fill="#f2f1ee">Надежда</text>
+  <text x="150" y="274" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" letter-spacing="3.2" fill="#b8aa9b">CHERRY</text>
+</svg>
