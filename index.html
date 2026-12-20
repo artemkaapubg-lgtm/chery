@@ -35,7 +35,7 @@
   <link rel="preload" href="assets/fonts/golos-text-normal-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/playfair-display-italic-500-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts/fonts.css">
-  <link rel="stylesheet" href="assets/css/style.css?v=62">
+  <link rel="stylesheet" href="assets/css/style.css?v=73">
   <link rel="stylesheet" href="assets/css/legal.css?v=3">
 </head>
 <body data-legal-base="legal/">
@@ -54,6 +54,8 @@
     <symbol id="i-percent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="19" x2="5" y1="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></symbol>
     <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></symbol>
     <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
   </defs>
 </svg>
 
@@ -140,6 +142,7 @@
   </div>
   <nav class="mobile-menu-nav" aria-label="Меню">
     <a href="#prices">Прайс</a>
+    <a href="#certificates">Сертификаты</a>
     <a href="#works">Галерея</a>
     <a href="#masters">Команда</a>
     <a href="#contacts">Контакты</a>
@@ -421,7 +424,11 @@
         <ul class="masters-cards">
           <li class="master-card" data-reveal>
             <figure class="master-photo">
-              <img src="assets/img/masters/placeholder-anya.svg" width="300" height="300" alt="Аня — колорист, фото-заглушка салона Cherry" loading="lazy" decoding="async">
+              <picture>
+                <source type="image/avif" srcset="assets/img/masters/master-anya-160.avif 160w, assets/img/masters/master-anya-300.avif 300w" sizes="(max-width: 640px) calc(50vw - 32px), (max-width: 900px) calc(33.33vw - 32px), 220px">
+                <source type="image/webp" srcset="assets/img/masters/master-anya-160.webp 160w, assets/img/masters/master-anya-300.webp 300w" sizes="(max-width: 640px) calc(50vw - 32px), (max-width: 900px) calc(33.33vw - 32px), 220px">
+                <img src="assets/img/masters/master-anya.jpg" width="300" height="300" alt="Аня, колорист салона Cherry" loading="lazy" decoding="async">
+              </picture>
             </figure>
             <div class="master-info">
               <h4>Аня</h4>
@@ -433,19 +440,27 @@
           </li>
           <li class="master-card" data-reveal style="--d:60ms">
             <figure class="master-photo">
-              <img src="assets/img/masters/placeholder-nastya.svg" width="300" height="300" alt="Настя — колорист, фото-заглушка салона Cherry" loading="lazy" decoding="async">
+              <picture>
+                <source type="image/avif" srcset="assets/img/masters/master-nastya-160.avif 160w, assets/img/masters/master-nastya-300.avif 300w" sizes="(max-width: 640px) calc(50vw - 32px), (max-width: 900px) calc(33.33vw - 32px), 220px">
+                <source type="image/webp" srcset="assets/img/masters/master-nastya-160.webp 160w, assets/img/masters/master-nastya-300.webp 300w" sizes="(max-width: 640px) calc(50vw - 32px), (max-width: 900px) calc(33.33vw - 32px), 220px">
+                <img src="assets/img/masters/master-nastya.jpg" width="300" height="300" alt="Настя, мастер маникюра салона Cherry" loading="lazy" decoding="async">
+              </picture>
             </figure>
             <div class="master-info">
               <h4>Настя</h4>
-              <p>Колорист</p>
-              <button class="master-book" type="button" data-book data-master="Настя" data-master-dative="Насте" data-service="женский зал, окрашивание" data-salon="ТЦ «ПАРК 1»" data-salon-address="50 лет Октября, 12">Записаться
+              <p>Мастер маникюра</p>
+              <button class="master-book" type="button" data-book data-master="Настя" data-master-dative="Насте" data-service="маникюр" data-salon="ТЦ «ПАРК 1»" data-salon-address="50 лет Октября, 12">Записаться
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
               </button>
             </div>
           </li>
           <li class="master-card" data-reveal style="--d:120ms">
             <figure class="master-photo">
-              <img src="assets/img/masters/placeholder-sergey.svg" width="300" height="300" alt="Сергей — колорист, фото-заглушка салона Cherry" loading="lazy" decoding="async">
+              <picture>
+                <source type="image/avif" srcset="assets/img/masters/master-sergey-160.avif 160w, assets/img/masters/master-sergey-300.avif 300w" sizes="(max-width: 640px) calc(50vw - 32px), (max-width: 900px) calc(33.33vw - 32px), 220px">
+                <source type="image/webp" srcset="assets/img/masters/master-sergey-160.webp 160w, assets/img/masters/master-sergey-300.webp 300w" sizes="(max-width: 640px) calc(50vw - 32px), (max-width: 900px) calc(33.33vw - 32px), 220px">
+                <img src="assets/img/masters/master-sergey.jpg" width="300" height="300" alt="Сергей, колорист салона Cherry" loading="lazy" decoding="async">
+              </picture>
             </figure>
             <div class="master-info">
               <h4>Сергей</h4>
@@ -481,7 +496,11 @@
           </li>
           <li class="master-card" data-reveal style="--d:300ms">
             <figure class="master-photo">
-              <img src="assets/img/masters/placeholder-antonina.svg" width="300" height="300" alt="Антонина — косметолог, фото-заглушка салона Cherry" loading="lazy" decoding="async">
+              <picture>
+                <source type="image/avif" srcset="assets/img/masters/master-antonina-160.avif 160w, assets/img/masters/master-antonina-300.avif 300w" sizes="(max-width: 640px) calc(50vw - 32px), (max-width: 900px) calc(33.33vw - 32px), 220px">
+                <source type="image/webp" srcset="assets/img/masters/master-antonina-160.webp 160w, assets/img/masters/master-antonina-300.webp 300w" sizes="(max-width: 640px) calc(50vw - 32px), (max-width: 900px) calc(33.33vw - 32px), 220px">
+                <img src="assets/img/masters/master-antonina.jpg" width="300" height="300" alt="Антонина, косметолог салона Cherry" loading="lazy" decoding="async">
+              </picture>
             </figure>
             <div class="master-info">
               <h4>Антонина</h4>
@@ -648,12 +667,16 @@
           </li>
           <li class="master-card" data-reveal style="--d:180ms">
             <figure class="master-photo">
-              <img src="assets/img/masters/placeholder-olga.svg" width="300" height="300" alt="Ольга — маникюр и педикюр, фото-заглушка салона Cherry" loading="lazy" decoding="async">
+              <picture>
+                <source type="image/avif" srcset="assets/img/masters/master-olga-160.avif 160w, assets/img/masters/master-olga-300.avif 300w" sizes="(max-width: 640px) calc(50vw - 32px), (max-width: 900px) calc(33.33vw - 32px), 220px">
+                <source type="image/webp" srcset="assets/img/masters/master-olga-160.webp 160w, assets/img/masters/master-olga-300.webp 300w" sizes="(max-width: 640px) calc(50vw - 32px), (max-width: 900px) calc(33.33vw - 32px), 220px">
+                <img src="assets/img/masters/master-olga.jpg" width="300" height="300" alt="Ольга, мастер ногтевого сервиса салона Cherry" loading="lazy" decoding="async">
+              </picture>
             </figure>
             <div class="master-info">
               <h4>Ольга</h4>
-              <p>Маникюр и педикюр</p>
-              <button class="master-book" type="button" data-book data-master="Ольга" data-master-dative="Ольге" data-service="маникюр и педикюр" data-salon="50 лет Октября, 2с2" data-salon-address="50 лет Октября, 2с2">Записаться
+              <p>Ногтевой сервис</p>
+              <button class="master-book" type="button" data-book data-master="Ольга" data-master-dative="Ольге" data-service="ногтевой сервис" data-salon="50 лет Октября, 2с2" data-salon-address="50 лет Октября, 2с2">Записаться
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
               </button>
             </div>
@@ -728,42 +751,8 @@
         <p class="section-note">Прайс-лист обновлён 17 декабря 2026 года. Стоимость зависит от длины волос и объёма работы — итог мастер называет до начала процедуры.</p>
       </div>
 
-      <div class="calc" data-reveal>
-        <h3 class="calc-title">Посчитать окрашивание</h3>
-        <div class="calc-fields">
-          <div class="calc-row" data-field="length">
-            <span class="calc-label" id="calc-length">Длина волос</span>
-            <div class="calc-options" role="group" aria-labelledby="calc-length">
-              <button class="seg" type="button" data-value="short" aria-pressed="false">Короткие</button>
-              <button class="seg" type="button" data-value="mid" aria-pressed="true">Средние</button>
-              <button class="seg" type="button" data-value="long" aria-pressed="false">Длинные</button>
-            </div>
-          </div>
-          <div class="calc-row" data-field="service">
-            <span class="calc-label" id="calc-service">Услуга</span>
-            <div class="calc-options" role="group" aria-labelledby="calc-service">
-              <button class="seg" type="button" data-value="tone" aria-pressed="true">В один тон</button>
-              <button class="seg" type="button" data-value="highlights" aria-pressed="false">Мелирование</button>
-              <button class="seg" type="button" data-value="color" aria-pressed="false">Колорирование</button>
-            </div>
-          </div>
-          <div class="calc-row" data-field="haircut">
-            <span class="calc-label" id="calc-haircut">Стрижка</span>
-            <div class="calc-options" role="group" aria-labelledby="calc-haircut">
-              <button class="seg" type="button" data-value="no" aria-pressed="true">Без стрижки</button>
-              <button class="seg" type="button" data-value="yes" aria-pressed="false">Со стрижкой</button>
-            </div>
-          </div>
-        </div>
-        <div class="calc-out">
-          <p class="calc-price" aria-live="polite">3 600 ₽</p>
-          <p class="calc-hint">Ориентир по прайсу. Точную цену мастер подтвердит на месте — она зависит от густоты волос и расхода краски.</p>
-          <a class="btn" href="#contacts" data-book>Записаться на окрашивание</a>
-        </div>
-      </div>
-
-      <div class="price-groups">
-        <div class="price-group" data-reveal>
+      <div class="price-preview">
+        <div class="price-sub price-preview-card" data-reveal>
           <h3>Женский зал</h3>
           <p class="group-note">Стрижки, укладки, уход и окрашивание</p>
           <ul class="price-list">
@@ -781,7 +770,7 @@
           </ul>
         </div>
 
-        <div class="price-group" data-reveal style="--d:80ms">
+        <div class="price-sub price-preview-card" data-reveal style="--d:60ms">
           <h3>Мужской зал</h3>
           <p class="group-note">Стрижки, борода, укладка</p>
           <ul class="price-list">
@@ -797,7 +786,7 @@
           </ul>
         </div>
 
-        <div class="price-group" data-reveal>
+        <div class="price-sub price-preview-card" data-reveal style="--d:120ms">
           <h3>Маникюр и педикюр</h3>
           <p class="group-note">Аппаратный маникюр, покрытие, наращивание</p>
           <ul class="price-list">
@@ -816,7 +805,7 @@
           </ul>
         </div>
 
-        <div class="price-group" data-reveal style="--d:80ms">
+        <div class="price-sub price-preview-card" data-reveal style="--d:180ms">
           <h3>Косметология и брови</h3>
           <p class="group-note">Эпиляция, чистка лица, брови и ресницы</p>
           <ul class="price-list">
@@ -824,12 +813,12 @@
             <li><span>Биоэпиляция, подмышки</span><span class="value"><span class="from">от</span> 1 000 ₽</span></li>
             <li><span>Биоэпиляция, бикини классическое</span><span class="value">2 500 ₽</span></li>
             <li><span>Биоэпиляция, бикини глубокое</span><span class="value"><span class="from">от</span> 2 900 ₽</span></li>
-            <li><span>Коррекция бровей</span><span class="value">550 ₽</span></li>
-            <li><span>Окрашивание бровей хной</span><span class="value">800 ₽</span></li>
+            <li><span>Коррекция бровей</span><span class="value">650 ₽</span></li>
+            <li><span>Окрашивание бровей хной</span><span class="value">900 ₽</span></li>
             <li><span>Ламинирование ресниц</span><span class="value">3 000 ₽</span></li>
             <li><span>Чистка лица ультразвуковая</span><span class="value">3 000 ₽</span></li>
             <li><span>Чистка лица комбинированная (ультразвуковая + механическая)</span><span class="value">4 000 ₽</span></li>
-            <li><span>Массаж лица</span><span class="value">1 600 ₽</span></li>
+            <li><span>Массаж лица</span><span class="value">2 000 ₽</span></li>
             <li><span>Перманентный макияж бровей</span><span class="value">10 000 ₽</span></li>
             <li><span>Перманентный макияж губ</span><span class="value">10 000 ₽</span></li>
             <li><span>Азот (криомассаж)</span><span class="value">1 000 ₽</span></li>
@@ -837,16 +826,91 @@
         </div>
       </div>
 
-      <div class="pricing-foot" data-reveal>
-        <a class="link-arrow" href="prices.html">Весь прайс-лист
+      <p class="price-preview-note">Цены из прайс-листа салона на 17.12.2026. Стоимость и время подтверждает администратор; условия оказания услуг — в <a class="link-plain" href="legal/offer.html">публичной оферте</a>. Скидки пенсионерам и многодетным семьям, запись к выбранному мастеру.</p>
+
+      <div class="pricing-more">
+        <button class="btn pricing-more-btn" type="button" data-open-full-price aria-haspopup="dialog" aria-controls="full-price-modal">Посмотреть полный прайс-лист
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-        </a>
-        <span class="link-plain"><svg class="ic" aria-hidden="true"><use href="#i-percent"/></svg>Скидки пенсионерам и многодетным семьям, запись к выбранному мастеру</span>
+        </button>
       </div>
     </div>
   </section>
 
-  
+  <section class="certificates field-light" id="certificates" aria-labelledby="certificates-title">
+    <div class="wrap">
+      <div class="cert-layout">
+        <div class="cert-copy" data-reveal>
+          <div class="section-head">
+            <h2 class="section-title" id="certificates-title"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg>Сертификаты</h2>
+            <p class="section-note">Подарочный сертификат на стрижку и бороду: 10 посещений по 1 300 ₽, срок действия — 6 месяцев.</p>
+          </div>
+          <p class="cert-lede">Один сертификат закрывает сразу десять визитов к мастеру. Покупка выгодна тем, что цена пакета фиксируется на весь срок действия, а получателю не нужно каждый раз оплачивать услуги на месте.</p>
+          <ul class="cert-benefits">
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b>10 посещений по 1 300 ₽</b> — 13 000 ₽ за весь пакет на стрижку и бороду.</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b>Цена пакета не меняется</b> в течение 6 месяцев с момента покупки.</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b>Удобно дарить</b> — сертификат оформляется на имя получателя, отметки о визитах ставятся прямо на карте.</span></li>
+          </ul>
+          <p class="cert-hint">Карточки можно повернуть: потяните их в сторону или нажмите <kbd>Enter</kbd> на выбранной карточке.</p>
+          <div class="cert-cta">
+            <a class="btn" href="tel:+79266373270">Заказать сертификат</a>
+            <span class="cert-phone">+7 926 637-32-70</span>
+          </div>
+        </div>
+
+        <div class="cert-gallery" data-reveal style="--d:120ms">
+          <figure class="cert-item cert-item--cherry">
+            <div class="cert-stage" data-cert-3d tabindex="0" role="group" aria-label="Сертификат Cherry на стрижку и бороду. Потяните карточку, чтобы повернуть, или нажмите Enter.">
+              <div class="cert-tilt" data-cert-tilt>
+                <div class="cert-3d" data-cert-3d-inner>
+                  <div class="cert-face cert-face--front">
+                    <picture>
+                      <source type="image/avif" srcset="assets/img/certificates/cert-cherry-480.avif 480w, assets/img/certificates/cert-cherry-900.avif 900w, assets/img/certificates/cert-cherry-1200.avif 1200w" sizes="(max-width: 640px) calc(100vw - 48px), (max-width: 1120px) min(calc(100vw - 64px), 720px), 660px">
+                      <source type="image/webp" srcset="assets/img/certificates/cert-cherry-480.webp 480w, assets/img/certificates/cert-cherry-900.webp 900w, assets/img/certificates/cert-cherry-1200.webp 1200w" sizes="(max-width: 640px) calc(100vw - 48px), (max-width: 1120px) min(calc(100vw - 64px), 720px), 660px">
+                      <img src="assets/img/certificates/cert-cherry.jpg" width="1389" height="950" alt="Подарочный сертификат Cherry на стрижку и бороду: 13 000 ₽, 10 посещений по 1 300 ₽, срок действия 6 месяцев" loading="lazy" decoding="async">
+                    </picture>
+                  </div>
+                  <div class="cert-face cert-face--back" aria-hidden="true">
+                    <span class="cert-back-eyebrow">Cherry · салон красоты</span>
+                    <span class="cert-back-title">Подарочный<br>сертификат</span>
+                    <span class="cert-back-line">на стрижку и бороду</span>
+                    <strong class="cert-back-price">13 000 ₽</strong>
+                    <span class="cert-back-terms">10 посещений по 1 300 ₽<br>Срок действия — 6 месяцев</span>
+                    <span class="cert-back-phone">Запись: +7 926 637-32-70</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <figcaption><b>Cherry</b></figcaption>
+          </figure>
+
+          <figure class="cert-item cert-item--studio">
+            <div class="cert-stage" data-cert-3d tabindex="0" role="group" aria-label="Сертификат студии красоты на стрижку и бороду. Потяните карточку, чтобы повернуть, или нажмите Enter.">
+              <div class="cert-tilt" data-cert-tilt>
+                <div class="cert-3d" data-cert-3d-inner>
+                  <div class="cert-face cert-face--front">
+                    <picture>
+                      <source type="image/avif" srcset="assets/img/certificates/cert-studio-480.avif 480w, assets/img/certificates/cert-studio-900.avif 900w, assets/img/certificates/cert-studio-1200.avif 1200w" sizes="(max-width: 640px) calc(100vw - 48px), (max-width: 1120px) min(calc(100vw - 64px), 720px), 660px">
+                      <source type="image/webp" srcset="assets/img/certificates/cert-studio-480.webp 480w, assets/img/certificates/cert-studio-900.webp 900w, assets/img/certificates/cert-studio-1200.webp 1200w" sizes="(max-width: 640px) calc(100vw - 48px), (max-width: 1120px) min(calc(100vw - 64px), 720px), 660px">
+                      <img src="assets/img/certificates/cert-studio.jpg" width="1387" height="969" alt="Подарочный сертификат студии красоты на стрижку и бороду: 13 000 ₽, 10 посещений по 1 300 ₽, срок действия 6 месяцев" loading="lazy" decoding="async">
+                    </picture>
+                  </div>
+                  <div class="cert-face cert-face--back" aria-hidden="true">
+                    <span class="cert-back-eyebrow">Студия красоты</span>
+                    <span class="cert-back-title">Подарочный<br>сертификат</span>
+                    <span class="cert-back-line">на стрижку и бороду</span>
+                    <strong class="cert-back-price">13 000 ₽</strong>
+                    <span class="cert-back-terms">10 посещений по 1 300 ₽<br>Срок действия — 6 месяцев</span>
+                    <span class="cert-back-phone">Запись: +7 926 637-32-70</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <figcaption><b>Студия красоты</b></figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section class="contacts" id="contacts">
     <div class="wrap">
@@ -964,6 +1028,7 @@
         <h3>Разделы</h3>
         <ul>
           <li><a href="#prices">Прайс</a></li>
+          <li><a href="#certificates">Сертификаты</a></li>
           <li><a href="prices.html">Прайс-лист</a></li>
           <li><a href="#masters">Команда</a></li>
           <li><a href="#works">Галерея</a></li>
@@ -1028,6 +1093,272 @@
     </div>
   </dialog>
 
+  <!-- full price list dialog -->
+  <dialog class="msgr-modal price-modal field-light" id="full-price-modal" aria-labelledby="full-price-title" aria-describedby="full-price-note">
+    <div class="msgr-card price-modal-card">
+      <button type="button" class="msgr-close" data-price-close aria-label="Закрыть полный прайс-лист">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="price-modal-head">
+        <p class="price-modal-eyebrow">Прайс-лист</p>
+        <h2 class="msgr-title" id="full-price-title">Полный прайс-лист</h2>
+        <p class="msgr-note" id="full-price-note">Цены салона Cherry на 50 лет Октября, 2с2. Прайс обновлён 17 декабря 2026 года. Нажмите на услугу, чтобы записаться.</p>
+      </div>
+      <div class="price-modal-scroll" data-price-scroll>
+<section class="price-section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title">Женский зал</h2>
+          <p class="section-note">Стрижки, укладки, завивка, уход и окрашивание. При окрашивании или стрижке уход Zeleno Molodo — в подарок.</p>
+        </div>
+        <div class="price-columns">
+          <div>
+            <div class="price-sub">
+              <h3>Стрижки</h3>
+              <ul class="price-list">
+                <li><span>Стрижка, короткие волосы</span><span class="value"><span class="from">от</span> 700 ₽</span></li>
+                <li><span>Стрижка, средние волосы</span><span class="value"><span class="from">от</span> 900 ₽</span></li>
+                <li><span>Карэ</span><span class="value">900 – 1 300 ₽</span></li>
+                <li><span>Чёлка</span><span class="value">400 ₽</span></li>
+                <li><span>Пенсионная стрижка, до 12:00, один мастер</span><span class="value">500 ₽</span></li>
+              </ul>
+            </div>
+            <div class="price-sub">
+              <h3>Укладки и причёски</h3>
+              <ul class="price-list">
+                <li><span>Укладка со стрижкой</span><span class="value"><span class="from">от</span> 1 000 ₽</span></li>
+                <li><span>Сушка волос</span><span class="value">100 ₽</span></li>
+                <li><span>Локоны</span><span class="value">1 800 – 2 500 ₽</span></li>
+                <li><span>Свадебная причёска</span><span class="value">2 500 – 5 000 ₽</span></li>
+                <li><span>Укладочные средства</span><span class="value"><span class="from">от</span> 70 ₽</span></li>
+              </ul>
+            </div>
+            <div class="price-sub">
+              <h3>Завивка и уход</h3>
+              <ul class="price-list">
+                <li><span>Химическая завивка</span><span class="value"><span class="from">от</span> 3 000 ₽</span></li>
+                <li><span>Карвинг</span><span class="value"><span class="from">от</span> 6 000 ₽</span></li>
+                <li><span>Ботокс для волос</span><span class="value"><span class="from">от</span> 5 000 ₽</span></li>
+                <li><span>Кератин</span><span class="value"><span class="from">от</span> 5 000 ₽</span></li>
+                <li><span>Нанопластика</span><span class="value">2 500 – 4 000 ₽</span></li>
+              </ul>
+            </div>
+          </div>
+          <div>
+            <div class="price-sub">
+              <h3>Окрашивание в один тон</h3>
+              <ul class="price-list">
+                <li><span>Короткие волосы, без стрижки</span><span class="value"><span class="from">от</span> 2 600 ₽</span></li>
+                <li><span>Короткие волосы, со стрижкой</span><span class="value"><span class="from">от</span> 3 400 ₽</span></li>
+                <li><span>Средние волосы, без стрижки</span><span class="value">3 600 ₽</span></li>
+                <li><span>Средние волосы, со стрижкой</span><span class="value">4 500 ₽</span></li>
+                <li><span>Длинные волосы, без стрижки</span><span class="value">4 900 ₽</span></li>
+                <li><span>Длинные волосы, со стрижкой</span><span class="value">5 500 – 6 000 ₽</span></li>
+              </ul>
+            </div>
+            <div class="price-sub">
+              <h3>Мелирование</h3>
+              <ul class="price-list">
+                <li><span>Короткие волосы, без стрижки</span><span class="value"><span class="from">от</span> 3 500 ₽</span></li>
+                <li><span>Короткие волосы, со стрижкой</span><span class="value">4 000 ₽</span></li>
+                <li><span>Средние волосы, без стрижки</span><span class="value"><span class="from">от</span> 4 500 ₽</span></li>
+                <li><span>Средние волосы, со стрижкой</span><span class="value">5 300 ₽</span></li>
+                <li><span>Длинные волосы, без стрижки</span><span class="value">5 500 ₽</span></li>
+                <li><span>Частое мелирование, короткие</span><span class="value">+ 600 ₽</span></li>
+                <li><span>Частое мелирование, средние</span><span class="value">+ 800 ₽</span></li>
+                <li><span>Общий тон к мелированию, короткие</span><span class="value">+ 800 ₽</span></li>
+                <li><span>Общий тон к мелированию, средние</span><span class="value">+ 1 000 ₽</span></li>
+              </ul>
+            </div>
+            <div class="price-sub">
+              <h3>Колорирование</h3>
+              <ul class="price-list">
+                <li><span>Короткие волосы, без стрижки</span><span class="value"><span class="from">от</span> 4 000 ₽</span></li>
+                <li><span>Короткие волосы, со стрижкой</span><span class="value">5 000 ₽</span></li>
+                <li><span>Средние волосы, без стрижки</span><span class="value"><span class="from">от</span> 5 400 ₽</span></li>
+                <li><span>Средние волосы, со стрижкой</span><span class="value">6 500 ₽</span></li>
+                <li><span>Длинные волосы, без стрижки</span><span class="value">6 800 ₽</span></li>
+                <li><span>Длинные волосы, со стрижкой</span><span class="value">7 000 – 10 000 ₽</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="price-section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title">Мужской зал</h2>
+          <p class="section-note">Модельные и креативные стрижки, борода, укладка.</p>
+        </div>
+        <div class="price-columns">
+          <div class="price-sub">
+            <h3>Стрижки и борода</h3>
+            <ul class="price-list">
+              <li><span>Модельная стрижка</span><span class="value"><span class="from">от</span> 700 ₽</span></li>
+              <li><span>Креативная стрижка</span><span class="value">1 000 ₽</span></li>
+              <li><span>Стрижка одной насадкой</span><span class="value">500 ₽</span></li>
+              <li><span>Барбершоп: стрижка и борода</span><span class="value">1 200 ₽</span></li>
+              <li><span>Укладка без стрижки</span><span class="value">800 ₽</span></li>
+              <li><span>Укладка со стрижкой</span><span class="value">1 000 ₽</span></li>
+              <li><span>Пенсионная стрижка</span><span class="value">500 ₽</span></li>
+              <li><span>Детская стрижка</span><span class="value"><span class="from">от</span> 700 ₽</span></li>
+              <li><span>Борода без стрижки</span><span class="value">700 ₽</span></li>
+              <li><span>Сушка + мытьё волос</span><span class="value">700 ₽</span></li>
+            </ul>
+          </div>
+          <div class="price-sub">
+            <h3>Косметология для него</h3>
+            <ul class="price-list">
+              <li><span>Мужской маникюр</span><span class="value">100 ₽</span></li>
+              <li><span>Мужской педикюр</span><span class="value">2 000 ₽</span></li>
+              <li><span>Архитектура бровей, мужская</span><span class="value">500 – 600 ₽</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="price-section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title">Маникюр и педикюр</h2>
+          <p class="section-note">Аппаратный маникюр, покрытие лаком и шеллаком, наращивание.</p>
+        </div>
+        <div class="price-columns">
+          <div>
+            <div class="price-sub">
+              <h3>Маникюр</h3>
+              <ul class="price-list">
+                <li><span>Маникюр классический</span><span class="value">800 ₽</span></li>
+                <li><span>Маникюр + лак</span><span class="value">1 400 ₽</span></li>
+                <li><span>Маникюр + гель шеллак</span><span class="value">2 400 ₽</span></li>
+                <li><span>Маникюр «френч» + покрытие гель-лаком</span><span class="value">2 900 ₽</span></li>
+                <li><span>Снятие шеллака</span><span class="value">400 ₽</span></li>
+                <li><span>Покрытие шеллак</span><span class="value">1 200 ₽</span></li>
+                <li><span>Выравнивание ногтя</span><span class="value">300 ₽</span></li>
+                <li><span>Форма ногтя</span><span class="value"><span class="from">от</span> 100 ₽</span></li>
+              </ul>
+            </div>
+            <div class="price-sub">
+              <h3>Наращивание и укрепление</h3>
+              <ul class="price-list">
+                <li><span>Наращивание ногтей</span><span class="value">3 500 – 4 000 ₽</span></li>
+                <li><span>Наращивание одного ногтя</span><span class="value">400 ₽</span></li>
+                <li><span>Укрепление полигелем</span><span class="value">600 – 800 ₽</span></li>
+                <li><span>Акриловая пудра</span><span class="value">500 ₽</span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="price-sub">
+            <h3>Педикюр</h3>
+            <ul class="price-list">
+              <li><span>Педикюр аппаратный</span><span class="value">2 200 ₽</span></li>
+              <li><span>Педикюр + френч</span><span class="value">3 300 ₽</span></li>
+              <li><span>Педикюр + шеллак</span><span class="value">2 800 ₽</span></li>
+              <li><span>Педикюр (обработка пальчиков без пятки, без покрытия)</span><span class="value">1 800 ₽</span></li>
+              <li><span>Педикюр (без пяток) с покрытием шеллаком</span><span class="value">2 200 ₽</span></li>
+              <li><span>Педикюр с покрытием лаком</span><span class="value">2 000 ₽</span></li>
+              <li><span>Вросший ноготь</span><span class="value"><span class="from">от</span> 100 ₽</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="price-section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title">Косметология и брови</h2>
+          <p class="section-note">Эпиляция, уход за лицом, брови и ресницы, перманентный макияж. Прокол ушей — взрослым и детям.</p>
+        </div>
+        <div class="price-columns">
+          <div>
+            <div class="price-sub">
+              <h3>Биоэпиляция</h3>
+              <ul class="price-list">
+                <li><span>Лоб</span><span class="value">300 ₽</span></li>
+                <li><span>Верхняя губа</span><span class="value">500 ₽</span></li>
+                <li><span>Подбородок</span><span class="value">500 ₽</span></li>
+                <li><span>Щёки</span><span class="value">500 ₽</span></li>
+                <li><span>Бакенбарды</span><span class="value">400 ₽</span></li>
+                <li><span>Подмышки</span><span class="value"><span class="from">от</span> 1 000 ₽</span></li>
+                <li><span>Голень</span><span class="value">900 ₽</span></li>
+                <li><span>Бедро</span><span class="value">900 ₽</span></li>
+                <li><span>Руки</span><span class="value">1 000 ₽</span></li>
+                <li><span>Спина</span><span class="value">1 000 ₽</span></li>
+                <li><span>Бикини классическое</span><span class="value">2 500 ₽</span></li>
+                <li><span>Бикини глубокое</span><span class="value"><span class="from">от</span> 2 900 ₽</span></li>
+                <li><span>Живот</span><span class="value">400 ₽</span></li>
+                <li><span>Поясница</span><span class="value">500 ₽</span></li>
+                <li><span>Ягодицы</span><span class="value">500 ₽</span></li>
+                <li><span>Вросший волос</span><span class="value">25 ₽</span></li>
+                <li><span>Волосы в носу</span><span class="value">500 ₽</span></li>
+                <li><span>В ушах</span><span class="value">300 ₽</span></li>
+                <li><span>Постэпиляционный уход</span><span class="value"><span class="from">от</span> 100 ₽</span></li>
+              </ul>
+            </div>
+            <div class="price-sub">
+              <h3>Прокол ушей</h3>
+              <ul class="price-list">
+                <li><span>Прокол ушей, взрослые и дети</span><span class="value">1 500 ₽</span></li>
+              </ul>
+            </div>
+          </div>
+          <div>
+            <div class="price-sub">
+              <h3>Брови и ресницы</h3>
+              <ul class="price-list">
+                <li><span>Коррекция бровей</span><span class="value">650 ₽</span></li>
+                <li><span>Окрашивание бровей</span><span class="value">650 ₽</span></li>
+                <li><span>Коррекция бровей (ниткой)</span><span class="value">650 ₽</span></li>
+                <li><span>Окрашивание бровей хной</span><span class="value">900 ₽</span></li>
+                <li><span>Окрашивание ресниц</span><span class="value">700 ₽</span></li>
+                <li><span>Архитектура бровей</span><span class="value"><span class="from">от</span> 650 ₽</span></li>
+                <li><span>Коррекция бровей (мужская)</span><span class="value">900 ₽</span></li>
+                <li><span>Ламинирование ресниц</span><span class="value">3 000 ₽</span></li>
+                <li><span>Перманентный макияж бровей</span><span class="value">10 000 ₽</span></li>
+                <li><span>Перманентный макияж губ</span><span class="value">10 000 ₽</span></li>
+              </ul>
+            </div>
+            <div class="price-sub">
+              <h3>Уход за лицом</h3>
+              <ul class="price-list">
+                <li><span>Чистка лица ультразвуковая</span><span class="value">3 000 ₽</span></li>
+                <li><span>Чистка лица комбинированная (ультразвуковая + механическая)</span><span class="value">4 000 ₽</span></li>
+                <li><span>Экспресс-уход</span><span class="value">3 000 ₽</span></li>
+                <li><span>Чистка лица механическая</span><span class="value">3 000 ₽</span></li>
+                <li><span>Азот (криомассаж)</span><span class="value">1 000 ₽</span></li>
+                <li><span>Массаж лица</span><span class="value">2 000 ₽</span></li>
+                <li><span>Альгинатная маска</span><span class="value">600 ₽</span></li>
+              </ul>
+            </div>
+            <div class="price-sub">
+              <h3>Пилинги</h3>
+              <ul class="price-list">
+                <li><span>Миндальный 40%</span><span class="value">3 500 ₽</span></li>
+                <li><span>Молочный 50%</span><span class="value">3 500 ₽</span></li>
+                <li><span>Гликолевый 70%</span><span class="value">3 500 ₽</span></li>
+                <li><span>Салициловый JS</span><span class="value">4 000 ₽</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="price-section">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-note">Цены из прайс-листа салона на 17.12.2026. Стоимость и время подтверждает администратор; условия оказания услуг — в <a class="link-plain" href="legal/offer.html">публичной оферте</a>. Скидки пенсионерам и многодетным семьям, запись к выбранному мастеру.</p>
+        </div>
+      </div>
+    </section>
+      </div>
+    </div>
+  </dialog>
+
   <dialog class="msgr-modal portfolio-modal" id="portfolio-modal" aria-labelledby="portfolio-title" aria-describedby="portfolio-note">
     <div class="msgr-card portfolio-card">
       <button type="button" class="msgr-close" data-portfolio-close aria-label="Закрыть работы мастера">
@@ -1066,7 +1397,7 @@
     </div>
   </dialog>
 
-  <script src="assets/js/app.js?v=32" defer></script>
+  <script src="assets/js/app.js?v=36" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",

@@ -88,71 +88,98 @@
     });
   });
 
-  /* --- colouring calculator --- */
-  var calc = document.querySelector('.calc');
-  if (calc) {
-    var PRICES = {
-      tone: {
-        short: { no: [2600, 2600], yes: [3400, 3400] },
-        mid: { no: [3600, 3600], yes: [4500, 4500] },
-        long: { no: [4900, 4900], yes: [5500, 6000] }
-      },
-      highlights: {
-        short: { no: [3600, 3600], yes: [4000, 4000] },
-        mid: { no: [4500, 4500], yes: [5300, 5300] },
-        long: { no: [5500, 5500], yes: [0, 0] }
-      },
-      color: {
-        short: { no: [4000, 4000], yes: [5000, 5000] },
-        mid: { no: [5400, 5400], yes: [6500, 6500] },
-        long: { no: [6800, 6800], yes: [7000, 10000] }
-      }
-    };
-    var SERVICE = { tone: 'окрашивание в один тон', highlights: 'мелирование', color: 'колорирование' };
-    var LENGTH = { short: 'короткие волосы', mid: 'средние волосы', long: 'длинные волосы' };
-    var HAIRCUT = { no: 'без стрижки', yes: 'со стрижкой' };
+  /* --- 3D gift certificates --- */
+  document.querySelectorAll('[data-cert-3d]').forEach(function (stage) {
+    var inner = stage.querySelector('[data-cert-3d-inner]');
+    var tilt = stage.querySelector('[data-cert-tilt]');
+    if (!inner || !tilt) return;
 
-    var state = { length: 'mid', service: 'tone', haircut: 'no' };
-    var priceEl = calc.querySelector('.calc-price');
-    var ctaEl = calc.querySelector('[data-book]');
+    var ry = 0;
+    var rx = 0;
+    var target = 0;
+    var dragging = false;
+    var moved = false;
+    var pointerId = null;
+    var startX = 0;
+    var startY = 0;
+    var startRy = 0;
+    var startRx = 0;
 
-    function money(n) {
-      return n.toLocaleString('ru-RU').replace(/\u00a0/g, ' ') + ' ₽';
+    function applyRotation() {
+      inner.style.setProperty('--cert-ry', ry.toFixed(2) + 'deg');
+      tilt.style.setProperty('--cert-rx', rx.toFixed(2) + 'deg');
+    }
+    function settle() {
+      target = Math.round(ry / 180) * 180;
+      ry = target;
+      rx = 0;
+      applyRotation();
+    }
+    function flip() {
+      target = Math.round(ry / 180) * 180 + 180;
+      ry = target;
+      rx = 0;
+      applyRotation();
     }
 
-    function render() {
-      var row = PRICES[state.service][state.length][state.haircut];
-      var from = row[0], to = row[1];
-      var label;
-
-      if (!from) {
-        label = 'от 5 500 ₽ и выше';
-      } else if (from === to) {
-        label = 'от ' + money(from);
-      } else {
-        label = money(from) + ' — ' + money(to);
+    stage.addEventListener('pointerdown', function (e) {
+      if (e.button !== undefined && e.button !== 0) return;
+      dragging = true;
+      moved = false;
+      pointerId = e.pointerId;
+      startX = e.clientX;
+      startY = e.clientY;
+      startRy = ry;
+      startRx = rx;
+      stage.classList.add('is-dragging');
+      if (stage.setPointerCapture) {
+        try { stage.setPointerCapture(pointerId); } catch (err) {}
       }
-      if (priceEl) priceEl.textContent = label;
-      if (ctaEl) {
-        ctaEl.setAttribute('data-service',
-          SERVICE[state.service] + ' (' + LENGTH[state.length] + ', ' + HAIRCUT[state.haircut] + ')');
-        ctaEl.setAttribute('data-salon', '50 лет Октября');
-        ctaEl.setAttribute('data-salon-address', '50 лет Октября, 2с2');
-      }
-    }
-
-    calc.querySelectorAll('.seg').forEach(function (seg) {
-      seg.addEventListener('click', function () {
-        var group = seg.closest('.calc-row');
-        group.querySelectorAll('.seg').forEach(function (s) { s.setAttribute('aria-pressed', 'false'); });
-        seg.setAttribute('aria-pressed', 'true');
-        var key = group.getAttribute('data-field');
-        if (key) state[key] = seg.getAttribute('data-value');
-        render();
-      });
     });
-    render();
-  }
+    stage.addEventListener('pointermove', function (e) {
+      if (!dragging || e.pointerId !== pointerId) return;
+      var dx = e.clientX - startX;
+      var dy = e.clientY - startY;
+      if (Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
+      ry = startRy + dx * 0.42;
+      rx = Math.max(-22, Math.min(22, startRx - dy * 0.16));
+      applyRotation();
+    });
+    stage.addEventListener('pointerup', function (e) {
+      if (!dragging || e.pointerId !== pointerId) return;
+      dragging = false;
+      stage.classList.remove('is-dragging');
+      if (!moved) flip();
+      else settle();
+    });
+    stage.addEventListener('pointercancel', function (e) {
+      if (!dragging || e.pointerId !== pointerId) return;
+      dragging = false;
+      stage.classList.remove('is-dragging');
+      settle();
+    });
+    stage.addEventListener('dragstart', function (e) {
+      e.preventDefault();
+    });
+    stage.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        flip();
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        ry += e.key === 'ArrowRight' ? 30 : -30;
+        target = ry;
+        rx = 0;
+        applyRotation();
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        ry = 0;
+        target = 0;
+        rx = 0;
+        applyRotation();
+      }
+    });
+  });
 
   /* --- price rows: service + salon go to the booking modal --- */
   function priceServiceLabel(li) {
@@ -362,6 +389,66 @@
     }
   }
 
+  /* --- full price list modal --- */
+  var fullPriceModal = document.getElementById('full-price-modal');
+  var closeFullPriceModal = function () {};
+  if (fullPriceModal) {
+    var fullPriceOpener = null;
+    var fullPriceCloseBtn = fullPriceModal.querySelector('[data-price-close]');
+    var fullPriceScroll = fullPriceModal.querySelector('[data-price-scroll]');
+
+    var finishCloseFullPrice = function (restoreFocus) {
+      if (fullPriceScroll) fullPriceScroll.scrollTop = 0;
+      var otherDialog = document.querySelector('dialog[open]');
+      if (!otherDialog && !(menu && menu.classList.contains('is-open'))) {
+        document.body.classList.remove('no-scroll');
+      }
+      if (restoreFocus && fullPriceOpener && !otherDialog && typeof fullPriceOpener.focus === 'function') {
+        fullPriceOpener.focus();
+      }
+    };
+
+    closeFullPriceModal = function (restoreFocus) {
+      if (!fullPriceModal.open) return;
+      if (typeof fullPriceModal.close === 'function') {
+        fullPriceModal.close();
+      } else {
+        fullPriceModal.removeAttribute('open');
+        finishCloseFullPrice(restoreFocus);
+      }
+    };
+
+    var openFullPriceModal = function (opener) {
+      fullPriceOpener = opener || null;
+      if (fullPriceScroll) fullPriceScroll.scrollTop = 0;
+      if (typeof fullPriceModal.showModal === 'function') {
+        if (!fullPriceModal.open) fullPriceModal.showModal();
+      } else {
+        fullPriceModal.setAttribute('open', '');
+      }
+      document.body.classList.add('no-scroll');
+      if (!fullPriceModal.hasAttribute('tabindex')) fullPriceModal.setAttribute('tabindex', '-1');
+      fullPriceModal.focus();
+      if (fullPriceCloseBtn) fullPriceCloseBtn.focus();
+    };
+
+    document.querySelectorAll('[data-open-full-price]').forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        openFullPriceModal(btn);
+      });
+    });
+    fullPriceModal.querySelectorAll('[data-price-close]').forEach(function (btn) {
+      btn.addEventListener('click', function () { closeFullPriceModal(true); });
+    });
+    fullPriceModal.addEventListener('click', function (e) {
+      if (e.target === fullPriceModal) closeFullPriceModal(true);
+    });
+    fullPriceModal.addEventListener('close', function () {
+      finishCloseFullPrice(true);
+    });
+  }
+
   /* --- booking modal: salon select -> call --- */
   var msgrModal = document.getElementById('msgr-modal');
   if (msgrModal) {
@@ -508,12 +595,15 @@
       window.location.assign('tel:+' + salon.tel);
     }
 
-    document.querySelectorAll('[data-book]').forEach(function (btn) {
-      btn.addEventListener('click', function (e) {
-        e.preventDefault();
-        openMsgr(btn);
-      });
+  document.querySelectorAll('[data-book]').forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (fullPriceModal && fullPriceModal.open && fullPriceModal.contains(btn)) {
+        closeFullPriceModal(false);
+      }
+      openMsgr(btn);
     });
+  });
 
     msgrModal.querySelectorAll('[data-msgr-close]').forEach(function (btn) {
       btn.addEventListener('click', closeMsgr);
@@ -533,7 +623,9 @@
       if (e.target === msgrModal) closeMsgr();
     });
     msgrModal.addEventListener('close', function () {
-      document.body.classList.remove('no-scroll');
+      if (!document.querySelector('dialog[open]') && !(menu && menu.classList.contains('is-open'))) {
+        document.body.classList.remove('no-scroll');
+      }
       if (lastBook && typeof lastBook.focus === 'function') lastBook.focus();
     });
 
