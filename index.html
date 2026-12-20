@@ -35,7 +35,7 @@
   <link rel="preload" href="assets/fonts/golos-text-normal-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/playfair-display-italic-500-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts/fonts.css">
-  <link rel="stylesheet" href="assets/css/style.css?v=73">
+  <link rel="stylesheet" href="assets/css/style.css?v=75">
   <link rel="stylesheet" href="assets/css/legal.css?v=3">
 </head>
 <body data-legal-base="legal/">
@@ -323,85 +323,197 @@
       <div class="works-head">
         <div class="section-head" data-reveal>
           <h2 class="section-title"><svg class="ic" aria-hidden="true"><use href="#i-images"/></svg>Галерея</h2>
-          <p class="section-note">Фотографии из галерей салона. Полные альбомы мастеров — в карточке на Яндексе.</p>
+          <p class="section-note">Работы мастеров салонов Cherry. Выберите направление и нажмите на фото, чтобы открыть его крупно.</p>
         </div>
         <a class="link-arrow" href="https://yandex.ru/maps/org/studiya_krasoty/150446784003/gallery/" target="_blank" rel="noopener" data-reveal style="--d:80ms">166 фото на Яндексе
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
         </a>
       </div>
 
-      <div class="works-grid">
-          <figure class="work">
-            <picture>
-              <source type="image/avif" srcset="assets/img/work-02-240.avif 240w, assets/img/work-02-360.avif 360w, assets/img/work-02-500.avif 500w" sizes="(max-width: 640px) calc(50vw - 18px), (max-width: 900px) calc(50vw - 22px), (max-width: 1368px) calc(33.33vw - 32px), 405px">
-              <source type="image/webp" srcset="assets/img/work-02-240.webp 240w, assets/img/work-02-360.webp 360w, assets/img/work-02-500.webp 500w" sizes="(max-width: 640px) calc(50vw - 18px), (max-width: 900px) calc(50vw - 22px), (max-width: 1368px) calc(33.33vw - 32px), 405px">
-              <img class="work-img" src="assets/img/work-02.jpg" width="500" height="500" alt="Окрашивание волос, до и после" loading="lazy" decoding="async">
-            </picture>
+      <div class="works-filters" role="group" aria-label="Фильтр работ">
+        <button class="works-filter" type="button" data-work-filter="all" aria-pressed="true" aria-controls="works-grid">Все <span>16</span></button>
+        <button class="works-filter" type="button" data-work-filter="female" aria-pressed="false" aria-controls="works-grid">Женский зал <span>6</span></button>
+        <button class="works-filter" type="button" data-work-filter="male" aria-pressed="false" aria-controls="works-grid">Мужской зал <span>5</span></button>
+        <button class="works-filter" type="button" data-work-filter="nails" aria-pressed="false" aria-controls="works-grid">Маникюр <span>4</span></button>
+        <button class="works-filter" type="button" data-work-filter="brows" aria-pressed="false" aria-controls="works-grid">Брови <span>1</span></button>
+      </div>
+
+      <div class="works-grid" id="works-grid">
+          <figure class="work" data-category="female">
+            <button class="work-open" type="button" data-work-open data-work-id="work-01" data-work-author="Женский зал" data-work-service="окрашивание" data-work-alt="Окрашивание волос в рыжий оттенок" aria-label="Открыть фото: Окрашивание волос в рыжий оттенок">
+              <picture>
+                <source type="image/avif" srcset="assets/img/work-01-240.avif 240w, assets/img/work-01-360.avif 360w, assets/img/work-01-500.avif 500w" sizes="(max-width: 640px) calc(50vw - 18px), (max-width: 900px) calc(50vw - 22px), (max-width: 1100px) calc(33.33vw - 32px), calc(25vw - 28px)">
+                <source type="image/webp" srcset="assets/img/work-01-240.webp 240w, assets/img/work-01-360.webp 360w, assets/img/work-01-500.webp 500w" sizes="(max-width: 640px) calc(50vw - 18px), (max-width: 900px) calc(50vw - 22px), (max-width: 1100px) calc(33.33vw - 32px), calc(25vw - 28px)">
+                <img class="work-img" src="assets/img/work-01.jpg" width="500" height="500" alt="Окрашивание волос в рыжий оттенок" loading="lazy" decoding="async">
+              </picture>
+              <span class="work-zoom" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></span>
+            </button>
             <figcaption><b>Женский зал</b><span>окрашивание</span></figcaption>
           </figure>
-          <figure class="work">
-            <picture>
-              <source type="image/avif" srcset="assets/img/work-08-240.avif 240w, assets/img/work-08-360.avif 360w, assets/img/work-08-500.avif 500w" sizes="(max-width: 640px) calc(50vw - 18px), (max-width: 900px) calc(50vw - 22px), (max-width: 1368px) calc(33.33vw - 32px), 405px">
-              <source type="image/webp" srcset="assets/img/work-08-240.webp 240w, assets/img/work-08-360.webp 360w, assets/img/work-08-500.webp 500w" sizes="(max-width: 640px) calc(50vw - 18px), (max-width: 900px) calc(50vw - 22px), (max-width: 1368px) calc(33.33vw - 32px), 405px">
-              <img class="work-img" src="assets/img/work-08.jpg" width="500" height="500" alt="Мужская модельная стрижка, мастер Михаил" loading="lazy" decoding="async">
-            </picture>
-            <figcaption><b>Михаил</b><span>мужская стрижка</span></figcaption>
+          <figure class="work" data-category="female">
+            <button class="work-open" type="button" data-work-open data-work-id="work-02" data-work-author="Женский зал" data-work-service="окрашивание, до и после" data-work-alt="Окрашивание волос, до и после" aria-label="Открыть фото: Окрашивание волос, до и после">
+              <picture>
+                <source type="image/avif" srcset="assets/img/work-02-240.avif 240w, assets/img/work-02-360.avif 360w, assets/img/work-02-500.avif 500w" sizes="(max-width: 640px) calc(50vw - 18px), (max-width: 900px) calc(50vw - 22px), (max-width: 1100px) calc(33.33vw - 32px), calc(25vw - 28px)">
+                <source type="image/webp" srcset="assets/img/work-02-240.webp 240w, assets/img/work-02-360.webp 360w, assets/img/work-02-500.webp 500w" sizes="(max-width: 640px) calc(50vw - 18px), (max-width: 900px) calc(50vw - 22px), (max-width: 1100px) calc(33.33vw - 32px), calc(25vw - 28px)">
+                <img class="work-img" src="assets/img/work-02.jpg" width="500" height="500" alt="Окрашивание волос, до и после" loading="lazy" decoding="async">
+              </picture>
+              <span class="work-zoom" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></span>
+            </button>
+            <figcaption><b>Женский зал</b><span>окрашивание, до и после</span></figcaption>
           </figure>
-          <figure class="work">
-            <picture>
-              <source type="image/avif" srcset="assets/img/work-12-240.avif 240w, assets/img/work-12-360.avif 360w, assets/img/work-12-500.avif 500w" sizes="(max-width: 640px) calc(50vw - 18px), (max-width: 900px) calc(50vw - 22px), (max-width: 1368px) calc(33.33vw - 32px), 405px">
-              <source type="image/webp" srcset="assets/img/work-12-240.webp 240w, assets/img/work-12-360.webp 360w, assets/img/work-12-500.webp 500w" sizes="(max-width: 640px) calc(50vw - 18px), (max-width: 900px) calc(50vw - 22px), (max-width: 1368px) calc(33.33vw - 32px), 405px">
-              <img class="work-img" src="assets/img/work-12.jpg" width="500" height="500" alt="Татуаж бровей, до и после" loading="lazy" decoding="async">
-            </picture>
-            <figcaption><b>Брови</b><span>татуаж</span></figcaption>
-          </figure>
-          <figure class="work">
-            <picture>
-              <source type="image/avif" srcset="assets/img/work-03-240.avif 240w, assets/img/work-03-360.avif 360w, assets/img/work-03-500.avif 500w" sizes="(max-width: 640px) calc(50vw - 18px), (max-width: 900px) calc(50vw - 22px), (max-width: 1368px) calc(33.33vw - 32px), 405px">
-              <source type="image/webp" srcset="assets/img/work-03-240.webp 240w, assets/img/work-03-360.webp 360w, assets/img/work-03-500.webp 500w" sizes="(max-width: 640px) calc(50vw - 18px), (max-width: 900px) calc(50vw - 22px), (max-width: 1368px) calc(33.33vw - 32px), 405px">
-              <img class="work-img" src="assets/img/work-03.jpg" width="500" height="500" alt="Окрашивание и укладка волос" loading="lazy" decoding="async">
-            </picture>
+          <figure class="work" data-category="female">
+            <button class="work-open" type="button" data-work-open data-work-id="work-03" data-work-author="Женский зал" data-work-service="окрашивание и укладка" data-work-alt="Медное окрашивание и укладка волос" aria-label="Открыть фото: Медное окрашивание и укладка волос">
+              <picture>
+                <source type="image/avif" srcset="assets/img/work-03-240.avif 240w, assets/img/work-03-360.avif 360w, assets/img/work-03-500.avif 500w" sizes="(max-width: 640px) calc(50vw - 18px), (max-width: 900px) calc(50vw - 22px), (max-width: 1100px) calc(33.33vw - 32px), calc(25vw - 28px)">
+                <source type="image/webp" srcset="assets/img/work-03-240.webp 240w, assets/img/work-03-360.webp 360w, assets/img/work-03-500.webp 500w" sizes="(max-width: 640px) calc(50vw - 18px), (max-width: 900px) calc(50vw - 22px), (max-width: 1100px) calc(33.33vw - 32px), calc(25vw - 28px)">
+                <img class="work-img" src="assets/img/work-03.jpg" width="500" height="500" alt="Медное окрашивание и укладка волос" loading="lazy" decoding="async">
+              </picture>
+              <span class="work-zoom" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></span>
+            </button>
             <figcaption><b>Женский зал</b><span>окрашивание и укладка</span></figcaption>
           </figure>
-          <figure class="work">
-            <picture>
-              <source type="image/avif" srcset="assets/img/work-13-240.avif 240w, assets/img/work-13-360.avif 360w, assets/img/work-13-500.avif 500w" sizes="(max-width: 640px) calc(50vw - 18px), (max-width: 900px) calc(50vw - 22px), (max-width: 1368px) calc(33.33vw - 32px), 405px">
-              <source type="image/webp" srcset="assets/img/work-13-240.webp 240w, assets/img/work-13-360.webp 360w, assets/img/work-13-500.webp 500w" sizes="(max-width: 640px) calc(50vw - 18px), (max-width: 900px) calc(50vw - 22px), (max-width: 1368px) calc(33.33vw - 32px), 405px">
-              <img class="work-img" src="assets/img/work-13.jpg" width="500" height="500" alt="Маникюр, мастер Настя" loading="lazy" decoding="async">
-            </picture>
-            <figcaption><b>Настя</b><span>маникюр</span></figcaption>
-          </figure>
-          <figure class="work">
-            <picture>
-              <source type="image/avif" srcset="assets/img/work-07-240.avif 240w, assets/img/work-07-360.avif 360w, assets/img/work-07-500.avif 500w" sizes="(max-width: 640px) calc(50vw - 18px), (max-width: 900px) calc(50vw - 22px), (max-width: 1368px) calc(33.33vw - 32px), 405px">
-              <source type="image/webp" srcset="assets/img/work-07-240.webp 240w, assets/img/work-07-360.webp 360w, assets/img/work-07-500.webp 500w" sizes="(max-width: 640px) calc(50vw - 18px), (max-width: 900px) calc(50vw - 22px), (max-width: 1368px) calc(33.33vw - 32px), 405px">
-              <img class="work-img" src="assets/img/work-07.jpg" width="500" height="500" alt="Вечерняя причёска, мастер Диана" loading="lazy" decoding="async">
-            </picture>
-            <figcaption><b>Диана</b><span>причёска</span></figcaption>
-          </figure>
-          <figure class="work">
-            <picture>
-              <source type="image/avif" srcset="assets/img/work-11-240.avif 240w, assets/img/work-11-360.avif 360w, assets/img/work-11-500.avif 500w" sizes="(max-width: 640px) calc(50vw - 18px), (max-width: 900px) calc(50vw - 22px), (max-width: 1368px) calc(33.33vw - 32px), 405px">
-              <source type="image/webp" srcset="assets/img/work-11-240.webp 240w, assets/img/work-11-360.webp 360w, assets/img/work-11-500.webp 500w" sizes="(max-width: 640px) calc(50vw - 18px), (max-width: 900px) calc(50vw - 22px), (max-width: 1368px) calc(33.33vw - 32px), 405px">
-              <img class="work-img" src="assets/img/work-11.jpg" width="500" height="500" alt="Мужская стрижка с выбритым рисунком" loading="lazy" decoding="async">
-            </picture>
-            <figcaption><b>Мужской зал</b><span>мужская стрижка</span></figcaption>
-          </figure>
-          <figure class="work">
-            <picture>
-              <source type="image/avif" srcset="assets/img/work-04-240.avif 240w, assets/img/work-04-360.avif 360w, assets/img/work-04-500.avif 500w" sizes="(max-width: 640px) calc(50vw - 18px), (max-width: 900px) calc(50vw - 22px), (max-width: 1368px) calc(33.33vw - 32px), 405px">
-              <source type="image/webp" srcset="assets/img/work-04-240.webp 240w, assets/img/work-04-360.webp 360w, assets/img/work-04-500.webp 500w" sizes="(max-width: 640px) calc(50vw - 18px), (max-width: 900px) calc(50vw - 22px), (max-width: 1368px) calc(33.33vw - 32px), 405px">
-              <img class="work-img" src="assets/img/work-04.jpg" width="500" height="500" alt="Осветление волос" loading="lazy" decoding="async">
-            </picture>
+          <figure class="work" data-category="female">
+            <button class="work-open" type="button" data-work-open data-work-id="work-04" data-work-author="Женский зал" data-work-service="осветление" data-work-alt="Осветление волос" aria-label="Открыть фото: Осветление волос">
+              <picture>
+                <source type="image/avif" srcset="assets/img/work-04-240.avif 240w, assets/img/work-04-360.avif 360w, assets/img/work-04-500.avif 500w" sizes="(max-width: 640px) calc(50vw - 18px), (max-width: 900px) calc(50vw - 22px), (max-width: 1100px) calc(33.33vw - 32px), calc(25vw - 28px)">
+                <source type="image/webp" srcset="assets/img/work-04-240.webp 240w, assets/img/work-04-360.webp 360w, assets/img/work-04-500.webp 500w" sizes="(max-width: 640px) calc(50vw - 18px), (max-width: 900px) calc(50vw - 22px), (max-width: 1100px) calc(33.33vw - 32px), calc(25vw - 28px)">
+                <img class="work-img" src="assets/img/work-04.jpg" width="500" height="500" alt="Осветление волос" loading="lazy" decoding="async">
+              </picture>
+              <span class="work-zoom" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></span>
+            </button>
             <figcaption><b>Женский зал</b><span>осветление</span></figcaption>
           </figure>
-          <figure class="work">
-            <picture>
-              <source type="image/avif" srcset="assets/img/work-09-240.avif 240w, assets/img/work-09-360.avif 360w, assets/img/work-09-500.avif 500w" sizes="(max-width: 640px) calc(50vw - 18px), (max-width: 900px) calc(50vw - 22px), (max-width: 1368px) calc(33.33vw - 32px), 405px">
-              <source type="image/webp" srcset="assets/img/work-09-240.webp 240w, assets/img/work-09-360.webp 360w, assets/img/work-09-500.webp 500w" sizes="(max-width: 640px) calc(50vw - 18px), (max-width: 900px) calc(50vw - 22px), (max-width: 1368px) calc(33.33vw - 32px), 405px">
-              <img class="work-img" src="assets/img/work-09.jpg" width="500" height="500" alt="Детская стрижка, мастер Михаил" loading="lazy" decoding="async">
-            </picture>
+          <figure class="work" data-category="female">
+            <button class="work-open" type="button" data-work-open data-work-id="work-05" data-work-author="Женский зал" data-work-service="осветление" data-work-alt="Платиновое осветление волос" aria-label="Открыть фото: Платиновое осветление волос">
+              <picture>
+                <source type="image/avif" srcset="assets/img/work-05-240.avif 240w, assets/img/work-05-360.avif 360w, assets/img/work-05-500.avif 500w" sizes="(max-width: 640px) calc(50vw - 18px), (max-width: 900px) calc(50vw - 22px), (max-width: 1100px) calc(33.33vw - 32px), calc(25vw - 28px)">
+                <source type="image/webp" srcset="assets/img/work-05-240.webp 240w, assets/img/work-05-360.webp 360w, assets/img/work-05-500.webp 500w" sizes="(max-width: 640px) calc(50vw - 18px), (max-width: 900px) calc(50vw - 22px), (max-width: 1100px) calc(33.33vw - 32px), calc(25vw - 28px)">
+                <img class="work-img" src="assets/img/work-05.jpg" width="500" height="500" alt="Платиновое осветление волос" loading="lazy" decoding="async">
+              </picture>
+              <span class="work-zoom" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></span>
+            </button>
+            <figcaption><b>Женский зал</b><span>осветление</span></figcaption>
+          </figure>
+          <figure class="work" data-category="male">
+            <button class="work-open" type="button" data-work-open data-work-id="work-06" data-work-author="Мужской зал" data-work-service="мужская стрижка" data-work-alt="Мужская стрижка с плавным переходом" aria-label="Открыть фото: Мужская стрижка с плавным переходом">
+              <picture>
+                <source type="image/avif" srcset="assets/img/work-06-240.avif 240w, assets/img/work-06-360.avif 360w, assets/img/work-06-500.avif 500w" sizes="(max-width: 640px) calc(50vw - 18px), (max-width: 900px) calc(50vw - 22px), (max-width: 1100px) calc(33.33vw - 32px), calc(25vw - 28px)">
+                <source type="image/webp" srcset="assets/img/work-06-240.webp 240w, assets/img/work-06-360.webp 360w, assets/img/work-06-500.webp 500w" sizes="(max-width: 640px) calc(50vw - 18px), (max-width: 900px) calc(50vw - 22px), (max-width: 1100px) calc(33.33vw - 32px), calc(25vw - 28px)">
+                <img class="work-img" src="assets/img/work-06.jpg" width="500" height="500" alt="Мужская стрижка с плавным переходом" loading="lazy" decoding="async">
+              </picture>
+              <span class="work-zoom" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></span>
+            </button>
+            <figcaption><b>Мужской зал</b><span>мужская стрижка</span></figcaption>
+          </figure>
+          <figure class="work" data-category="female">
+            <button class="work-open" type="button" data-work-open data-work-id="work-07" data-work-author="Диана" data-work-service="причёска" data-work-alt="Вечерняя причёска, мастер Диана" data-master="Диана" data-master-dative="Диане" data-service="женский зал, причёска" data-salon="Успенская, 26" data-salon-address="Успенская, 26" aria-label="Открыть фото: Вечерняя причёска, мастер Диана">
+              <picture>
+                <source type="image/avif" srcset="assets/img/work-07-240.avif 240w, assets/img/work-07-360.avif 360w, assets/img/work-07-500.avif 500w" sizes="(max-width: 640px) calc(50vw - 18px), (max-width: 900px) calc(50vw - 22px), (max-width: 1100px) calc(33.33vw - 32px), calc(25vw - 28px)">
+                <source type="image/webp" srcset="assets/img/work-07-240.webp 240w, assets/img/work-07-360.webp 360w, assets/img/work-07-500.webp 500w" sizes="(max-width: 640px) calc(50vw - 18px), (max-width: 900px) calc(50vw - 22px), (max-width: 1100px) calc(33.33vw - 32px), calc(25vw - 28px)">
+                <img class="work-img" src="assets/img/work-07.jpg" width="500" height="500" alt="Вечерняя причёска, мастер Диана" loading="lazy" decoding="async">
+              </picture>
+              <span class="work-zoom" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></span>
+            </button>
+            <figcaption><b>Диана</b><span>причёска</span></figcaption>
+          </figure>
+          <figure class="work" data-category="male">
+            <button class="work-open" type="button" data-work-open data-work-id="work-08" data-work-author="Михаил" data-work-service="мужская стрижка" data-work-alt="Мужская модельная стрижка, мастер Михаил" data-master="Михаил" data-master-dative="Михаилу" data-service="мужская стрижка" data-salon="50 лет Октября, 2с2" data-salon-address="50 лет Октября, 2с2" aria-label="Открыть фото: Мужская модельная стрижка, мастер Михаил">
+              <picture>
+                <source type="image/avif" srcset="assets/img/work-08-240.avif 240w, assets/img/work-08-360.avif 360w, assets/img/work-08-500.avif 500w" sizes="(max-width: 640px) calc(50vw - 18px), (max-width: 900px) calc(50vw - 22px), (max-width: 1100px) calc(33.33vw - 32px), calc(25vw - 28px)">
+                <source type="image/webp" srcset="assets/img/work-08-240.webp 240w, assets/img/work-08-360.webp 360w, assets/img/work-08-500.webp 500w" sizes="(max-width: 640px) calc(50vw - 18px), (max-width: 900px) calc(50vw - 22px), (max-width: 1100px) calc(33.33vw - 32px), calc(25vw - 28px)">
+                <img class="work-img" src="assets/img/work-08.jpg" width="500" height="500" alt="Мужская модельная стрижка, мастер Михаил" loading="lazy" decoding="async">
+              </picture>
+              <span class="work-zoom" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></span>
+            </button>
+            <figcaption><b>Михаил</b><span>мужская стрижка</span></figcaption>
+          </figure>
+          <figure class="work" data-category="male">
+            <button class="work-open" type="button" data-work-open data-work-id="work-09" data-work-author="Михаил" data-work-service="детская стрижка" data-work-alt="Детская стрижка, мастер Михаил" data-master="Михаил" data-master-dative="Михаилу" data-service="мужская стрижка" data-salon="50 лет Октября, 2с2" data-salon-address="50 лет Октября, 2с2" aria-label="Открыть фото: Детская стрижка, мастер Михаил">
+              <picture>
+                <source type="image/avif" srcset="assets/img/work-09-240.avif 240w, assets/img/work-09-360.avif 360w, assets/img/work-09-500.avif 500w" sizes="(max-width: 640px) calc(50vw - 18px), (max-width: 900px) calc(50vw - 22px), (max-width: 1100px) calc(33.33vw - 32px), calc(25vw - 28px)">
+                <source type="image/webp" srcset="assets/img/work-09-240.webp 240w, assets/img/work-09-360.webp 360w, assets/img/work-09-500.webp 500w" sizes="(max-width: 640px) calc(50vw - 18px), (max-width: 900px) calc(50vw - 22px), (max-width: 1100px) calc(33.33vw - 32px), calc(25vw - 28px)">
+                <img class="work-img" src="assets/img/work-09.jpg" width="500" height="500" alt="Детская стрижка, мастер Михаил" loading="lazy" decoding="async">
+              </picture>
+              <span class="work-zoom" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></span>
+            </button>
             <figcaption><b>Михаил</b><span>детская стрижка</span></figcaption>
+          </figure>
+          <figure class="work" data-category="male">
+            <button class="work-open" type="button" data-work-open data-work-id="work-10" data-work-author="Мужской зал" data-work-service="мужская стрижка" data-work-alt="Мужская стрижка с выбритым виском" aria-label="Открыть фото: Мужская стрижка с выбритым виском">
+              <picture>
+                <source type="image/avif" srcset="assets/img/work-10-240.avif 240w, assets/img/work-10-360.avif 360w, assets/img/work-10-500.avif 500w" sizes="(max-width: 640px) calc(50vw - 18px), (max-width: 900px) calc(50vw - 22px), (max-width: 1100px) calc(33.33vw - 32px), calc(25vw - 28px)">
+                <source type="image/webp" srcset="assets/img/work-10-240.webp 240w, assets/img/work-10-360.webp 360w, assets/img/work-10-500.webp 500w" sizes="(max-width: 640px) calc(50vw - 18px), (max-width: 900px) calc(50vw - 22px), (max-width: 1100px) calc(33.33vw - 32px), calc(25vw - 28px)">
+                <img class="work-img" src="assets/img/work-10.jpg" width="500" height="500" alt="Мужская стрижка с выбритым виском" loading="lazy" decoding="async">
+              </picture>
+              <span class="work-zoom" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></span>
+            </button>
+            <figcaption><b>Мужской зал</b><span>мужская стрижка</span></figcaption>
+          </figure>
+          <figure class="work" data-category="male">
+            <button class="work-open" type="button" data-work-open data-work-id="work-11" data-work-author="Мужской зал" data-work-service="мужская стрижка" data-work-alt="Мужская стрижка с выбритым рисунком" aria-label="Открыть фото: Мужская стрижка с выбритым рисунком">
+              <picture>
+                <source type="image/avif" srcset="assets/img/work-11-240.avif 240w, assets/img/work-11-360.avif 360w, assets/img/work-11-500.avif 500w" sizes="(max-width: 640px) calc(50vw - 18px), (max-width: 900px) calc(50vw - 22px), (max-width: 1100px) calc(33.33vw - 32px), calc(25vw - 28px)">
+                <source type="image/webp" srcset="assets/img/work-11-240.webp 240w, assets/img/work-11-360.webp 360w, assets/img/work-11-500.webp 500w" sizes="(max-width: 640px) calc(50vw - 18px), (max-width: 900px) calc(50vw - 22px), (max-width: 1100px) calc(33.33vw - 32px), calc(25vw - 28px)">
+                <img class="work-img" src="assets/img/work-11.jpg" width="500" height="500" alt="Мужская стрижка с выбритым рисунком" loading="lazy" decoding="async">
+              </picture>
+              <span class="work-zoom" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></span>
+            </button>
+            <figcaption><b>Мужской зал</b><span>мужская стрижка</span></figcaption>
+          </figure>
+          <figure class="work" data-category="brows">
+            <button class="work-open" type="button" data-work-open data-work-id="work-12" data-work-author="Брови" data-work-service="татуаж" data-work-alt="Татуаж бровей, до и после" aria-label="Открыть фото: Татуаж бровей, до и после">
+              <picture>
+                <source type="image/avif" srcset="assets/img/work-12-240.avif 240w, assets/img/work-12-360.avif 360w, assets/img/work-12-500.avif 500w" sizes="(max-width: 640px) calc(50vw - 18px), (max-width: 900px) calc(50vw - 22px), (max-width: 1100px) calc(33.33vw - 32px), calc(25vw - 28px)">
+                <source type="image/webp" srcset="assets/img/work-12-240.webp 240w, assets/img/work-12-360.webp 360w, assets/img/work-12-500.webp 500w" sizes="(max-width: 640px) calc(50vw - 18px), (max-width: 900px) calc(50vw - 22px), (max-width: 1100px) calc(33.33vw - 32px), calc(25vw - 28px)">
+                <img class="work-img" src="assets/img/work-12.jpg" width="500" height="500" alt="Татуаж бровей, до и после" loading="lazy" decoding="async">
+              </picture>
+              <span class="work-zoom" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></span>
+            </button>
+            <figcaption><b>Брови</b><span>татуаж</span></figcaption>
+          </figure>
+          <figure class="work" data-category="nails">
+            <button class="work-open" type="button" data-work-open data-work-id="work-13" data-work-author="Настя" data-work-service="маникюр" data-work-alt="Маникюр, мастер Настя" data-master="Настя" data-master-dative="Насте" data-service="маникюр" data-salon="ТЦ «ПАРК 1»" data-salon-address="50 лет Октября, 12" aria-label="Открыть фото: Маникюр, мастер Настя">
+              <picture>
+                <source type="image/avif" srcset="assets/img/work-13-240.avif 240w, assets/img/work-13-360.avif 360w, assets/img/work-13-500.avif 500w" sizes="(max-width: 640px) calc(50vw - 18px), (max-width: 900px) calc(50vw - 22px), (max-width: 1100px) calc(33.33vw - 32px), calc(25vw - 28px)">
+                <source type="image/webp" srcset="assets/img/work-13-240.webp 240w, assets/img/work-13-360.webp 360w, assets/img/work-13-500.webp 500w" sizes="(max-width: 640px) calc(50vw - 18px), (max-width: 900px) calc(50vw - 22px), (max-width: 1100px) calc(33.33vw - 32px), calc(25vw - 28px)">
+                <img class="work-img" src="assets/img/work-13.jpg" width="500" height="500" alt="Маникюр, мастер Настя" loading="lazy" decoding="async">
+              </picture>
+              <span class="work-zoom" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></span>
+            </button>
+            <figcaption><b>Настя</b><span>маникюр</span></figcaption>
+          </figure>
+          <figure class="work" data-category="nails">
+            <button class="work-open" type="button" data-work-open data-work-id="work-14" data-work-author="Маникюр" data-work-service="дизайн" data-work-alt="Маникюр с дизайном" aria-label="Открыть фото: Маникюр с дизайном">
+              <picture>
+                <source type="image/avif" srcset="assets/img/work-14-240.avif 240w, assets/img/work-14-360.avif 360w, assets/img/work-14-500.avif 500w" sizes="(max-width: 640px) calc(50vw - 18px), (max-width: 900px) calc(50vw - 22px), (max-width: 1100px) calc(33.33vw - 32px), calc(25vw - 28px)">
+                <source type="image/webp" srcset="assets/img/work-14-240.webp 240w, assets/img/work-14-360.webp 360w, assets/img/work-14-500.webp 500w" sizes="(max-width: 640px) calc(50vw - 18px), (max-width: 900px) calc(50vw - 22px), (max-width: 1100px) calc(33.33vw - 32px), calc(25vw - 28px)">
+                <img class="work-img" src="assets/img/work-14.jpg" width="500" height="500" alt="Маникюр с дизайном" loading="lazy" decoding="async">
+              </picture>
+              <span class="work-zoom" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></span>
+            </button>
+            <figcaption><b>Маникюр</b><span>дизайн</span></figcaption>
+          </figure>
+          <figure class="work" data-category="nails">
+            <button class="work-open" type="button" data-work-open data-work-id="work-15" data-work-author="Маникюр" data-work-service="покрытие" data-work-alt="Маникюр с красным покрытием" aria-label="Открыть фото: Маникюр с красным покрытием">
+              <picture>
+                <source type="image/avif" srcset="assets/img/work-15-240.avif 240w, assets/img/work-15-360.avif 360w, assets/img/work-15-500.avif 500w" sizes="(max-width: 640px) calc(50vw - 18px), (max-width: 900px) calc(50vw - 22px), (max-width: 1100px) calc(33.33vw - 32px), calc(25vw - 28px)">
+                <source type="image/webp" srcset="assets/img/work-15-240.webp 240w, assets/img/work-15-360.webp 360w, assets/img/work-15-500.webp 500w" sizes="(max-width: 640px) calc(50vw - 18px), (max-width: 900px) calc(50vw - 22px), (max-width: 1100px) calc(33.33vw - 32px), calc(25vw - 28px)">
+                <img class="work-img" src="assets/img/work-15.jpg" width="500" height="500" alt="Маникюр с красным покрытием" loading="lazy" decoding="async">
+              </picture>
+              <span class="work-zoom" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></span>
+            </button>
+            <figcaption><b>Маникюр</b><span>покрытие</span></figcaption>
+          </figure>
+          <figure class="work" data-category="nails">
+            <button class="work-open" type="button" data-work-open data-work-id="work-16" data-work-author="Маникюр" data-work-service="покрытие" data-work-alt="Маникюр с мятным покрытием" aria-label="Открыть фото: Маникюр с мятным покрытием">
+              <picture>
+                <source type="image/avif" srcset="assets/img/work-16-240.avif 240w, assets/img/work-16-360.avif 360w, assets/img/work-16-500.avif 500w" sizes="(max-width: 640px) calc(50vw - 18px), (max-width: 900px) calc(50vw - 22px), (max-width: 1100px) calc(33.33vw - 32px), calc(25vw - 28px)">
+                <source type="image/webp" srcset="assets/img/work-16-240.webp 240w, assets/img/work-16-360.webp 360w, assets/img/work-16-500.webp 500w" sizes="(max-width: 640px) calc(50vw - 18px), (max-width: 900px) calc(50vw - 22px), (max-width: 1100px) calc(33.33vw - 32px), calc(25vw - 28px)">
+                <img class="work-img" src="assets/img/work-16.jpg" width="500" height="500" alt="Маникюр с мятным покрытием" loading="lazy" decoding="async">
+              </picture>
+              <span class="work-zoom" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></span>
+            </button>
+            <figcaption><b>Маникюр</b><span>покрытие</span></figcaption>
           </figure>
       </div>
     </div>
@@ -1397,7 +1509,37 @@
     </div>
   </dialog>
 
-  <script src="assets/js/app.js?v=36" defer></script>
+  <dialog class="gallery-modal" id="gallery-modal" aria-labelledby="gallery-lb-title">
+    <div class="gallery-lb-shell">
+      <button class="gallery-lb-close" type="button" data-gallery-close aria-label="Закрыть просмотр фото">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <button class="gallery-lb-nav gallery-lb-prev" type="button" data-gallery-prev aria-label="Предыдущее фото">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <div class="gallery-lb-stage" data-gallery-stage>
+        <figure class="gallery-lb-figure">
+          <picture data-gallery-picture>
+            <source type="image/avif" data-gallery-avif>
+            <source type="image/webp" data-gallery-webp>
+            <img data-gallery-img alt="">
+          </picture>
+          <figcaption class="gallery-lb-meta">
+            <div class="gallery-lb-text">
+              <p class="gallery-lb-eyebrow"><span data-gallery-author></span><span class="gallery-lb-sep" aria-hidden="true">·</span><span data-gallery-count aria-live="polite"></span></p>
+              <p class="gallery-lb-title" id="gallery-lb-title"></p>
+            </div>
+            <button class="btn gallery-lb-book" type="button" data-gallery-book>Записаться</button>
+          </figcaption>
+        </figure>
+      </div>
+      <button class="gallery-lb-nav gallery-lb-next" type="button" data-gallery-next aria-label="Следующее фото">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+    </div>
+  </dialog>
+
+  <script src="assets/js/app.js?v=37" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
