@@ -631,7 +631,7 @@
 
     /* --- master works modal: gallery + lightbox --- */
     var WORK_IMAGE_BASE = 'assets/img/master-works/';
-    var MASTER_WORKS = {
+        var MASTER_WORKS = {
       emin: [
         { id: 'emin-01', w: 480, h: 480, fw: 900, fh: 900 },
         { id: 'emin-02', w: 480, h: 853, fw: 720, fh: 1280 },
@@ -864,6 +864,41 @@
         { id: 'syuzana-003', w: 480, h: 610, fw: 540, fh: 686 },
         { id: 'syuzana-004', w: 480, h: 604, fw: 540, fh: 680 },
         { id: 'syuzana-005', w: 480, h: 607, fw: 540, fh: 683 }
+      ],
+      olga: [
+        { id: 'olga-001', w: 480, h: 794, fw: 618, fh: 1022 },
+        { id: 'olga-002', w: 480, h: 356, fw: 900, fh: 667 },
+        { id: 'olga-003', w: 480, h: 430, fw: 900, fh: 806 },
+        { id: 'olga-004', w: 480, h: 553, fw: 842, fh: 970 },
+        { id: 'olga-005', w: 480, h: 498, fw: 870, fh: 902 }
+      ],
+      nastya: [
+        { id: 'nastya-001', w: 480, h: 853, fw: 900, fh: 1600 },
+        { id: 'nastya-002', w: 480, h: 853, fw: 900, fh: 1600 },
+        { id: 'nastya-003', w: 480, h: 853, fw: 900, fh: 1600 },
+        { id: 'nastya-004', w: 480, h: 853, fw: 900, fh: 1600 },
+        { id: 'nastya-005', w: 480, h: 853, fw: 900, fh: 1600 },
+        { id: 'nastya-006', w: 480, h: 853, fw: 900, fh: 1600 },
+        { id: 'nastya-007', w: 480, h: 853, fw: 900, fh: 1600 },
+        { id: 'nastya-008', w: 480, h: 853, fw: 900, fh: 1600 },
+        { id: 'nastya-009', w: 480, h: 853, fw: 900, fh: 1600 },
+        { id: 'nastya-010', w: 480, h: 853, fw: 900, fh: 1600 },
+        { id: 'nastya-011', w: 480, h: 640, fw: 900, fh: 1200 },
+        { id: 'nastya-012', w: 480, h: 640, fw: 900, fh: 1200 },
+        { id: 'nastya-013', w: 480, h: 853, fw: 720, fh: 1280 }
+      ],
+      anastasiya: [
+        { id: 'anastasiya-001', w: 480, h: 484, fw: 900, fh: 908 },
+        { id: 'anastasiya-002', w: 480, h: 594, fw: 900, fh: 1115 },
+        { id: 'anastasiya-003', w: 480, h: 610, fw: 900, fh: 1145 },
+        { id: 'anastasiya-004', w: 480, h: 600, fw: 900, fh: 1125 },
+        { id: 'anastasiya-005', w: 480, h: 598, fw: 900, fh: 1121 },
+        { id: 'anastasiya-006', w: 480, h: 601, fw: 900, fh: 1127 },
+        { id: 'anastasiya-007', w: 480, h: 600, fw: 900, fh: 1125 },
+        { id: 'anastasiya-008', w: 480, h: 603, fw: 900, fh: 1130 },
+        { id: 'anastasiya-009', w: 480, h: 477, fw: 900, fh: 895 },
+        { id: 'anastasiya-010', w: 480, h: 600, fw: 900, fh: 1125 },
+        { id: 'anastasiya-011', w: 480, h: 641, fw: 900, fh: 1202 }
       ]
     };
     var portfolioModal = document.getElementById('portfolio-modal');
